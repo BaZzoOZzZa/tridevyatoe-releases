@@ -1,4 +1,5 @@
 ---
+import Gallery from '../../components/Gallery.astro';
 const t = {
   title: 'Tridevyatoe Tsarstvo',
   tagline: 'A game inspired by Slavic fairy tales and byliny. The island of Buyan awaits its heroes.',
@@ -44,7 +45,7 @@ const ru = '/tridevyatoe-releases/';
     </header>
     <section><h2>{t.about}</h2><p>{t.aboutText}</p></section>
     <section><h2>{t.platforms}</h2><p>Android, Windows, Linux.</p></section>
-    <section><h2>{t.screens}</h2><p class="soon">{t.screensSoon}</p></section>
+    <section><h2>{t.screens}</h2><Gallery lang="en" title={t.screens} /></section>
     <section><h2>{t.news}</h2><p class="soon">{t.newsSoon}</p></section>
     <footer><p class="soon">{t.footer}</p></footer>
   </body>

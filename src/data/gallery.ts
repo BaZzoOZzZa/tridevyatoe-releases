@@ -1,0 +1,33 @@
+export type Shot = {
+  src: string;
+  alt: { ru: string; en: string };
+  caption: { ru: string; en: string };
+};
+
+// Скриншоты — клиент 0.18.0-rc.1 (Android). Тестовые имена и номера размыты.
+export const gallery: Shot[] = [
+  {
+    src: 'gallery/mobile/01-login.png',
+    alt: { ru: 'Экран входа', en: 'Login screen' },
+    caption: {
+      ru: 'Экран входа: логин, пароль и выбор сервера (основной или тестовый). Версия клиента — в правом нижнем углу.',
+      en: 'Login screen: account, password and server choice (main or test). Client version is in the bottom-right corner.',
+    },
+  },
+  {
+    src: 'gallery/mobile/02-hero-select.png',
+    alt: { ru: 'Выбор героя', en: 'Hero selection' },
+    caption: {
+      ru: 'Выбор героя: портрет, класс и уровень персонажа. Кнопки «Войти этим героем», «Новый персонаж» и «Войти в мир».',
+      en: 'Hero selection: portrait, class and level. Buttons: enter with this hero, new character, enter the world.',
+    },
+  },
+  {
+    src: 'gallery/mobile/03-world.png',
+    alt: { ru: 'Мир острова Буян', en: 'World of Buyan island' },
+    caption: {
+      ru: 'Мир острова Буян: полоса здоровья героя, мини-карта со стрелкой к цели и задание от наставника. Справа внизу — кнопка действия: без выбранной цели она показывает «Следующая цель» или «Собрать», если рядом есть что подобрать.',
+      en: 'The world of Buyan island: health bar, minimap with an arrow to the target, a quest from a mentor. Bottom-right is the action button: with no target selected it shows "Next target" or "Gather" when there is something to pick up nearby.',
+    },
+  },
+];
