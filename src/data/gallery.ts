@@ -30,4 +30,12 @@ export const gallery: Shot[] = [
       en: 'The world of Buyan island: health bar, minimap with an arrow to the target, a quest from a mentor. Bottom-right is the action button: with no target selected it shows "Next target" or "Gather" when there is something to pick up nearby.',
     },
   },
+  {
+    src: 'gallery/linux/01-login.png',
+    alt: { ru: 'Linux: экран входа', en: 'Linux: login screen' },
+    caption: {
+      ru: 'Linux-клиент (0.18.0-rc.1): экран входа в том же составе, что и на телефоне — аккаунт, пароль, «Настройки сервера». Снимок сделан до входа.',
+      en: 'Linux client (0.18.0-rc.1): the login screen — account, password, server settings, same as on phone. Taken before logging in.',
+    },
+  },
 ];
