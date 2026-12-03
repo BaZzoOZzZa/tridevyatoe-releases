@@ -1,0 +1,26 @@
+---
+import { build } from '../data/downloads';
+const { lang = 'ru' } = Astro.props;
+const t = lang === 'en'
+  ? { title: 'Download', sums: 'SHA-256 checksums', note: build.note.en, release: 'Release page' }
+  : { title: 'Скачать', sums: 'Контрольные суммы SHA-256', note: build.note.ru, release: 'Страница релиза' };
+---
+<p><strong>{build.channel[lang]} {build.version}</strong> · <a href={build.releaseUrl}>{t.release}</a></p>
+<p class="note">{t.note}</p>
+<ul class="dl">
+  {build.files.map((f) => (
+    <li>
+      <a class="btn" href={f.url}>{f.platform[lang]} · {f.size}</a>
+      <div class="how">{f.howto[lang]}</div>
+      <code class="sum">{f.sha256}</code>
+    </li>
+  ))}
+</ul>
+<details><summary>{t.sums}</summary><p><a href={build.releaseUrl}>SHA256SUMS</a></p></details>
+<style>
+  .note { color: #7a5a40; }
+  .dl { list-style: none; padding: 0; display: grid; gap: 14px; }
+  .dl .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: #c8502f; color: #fff; font-weight: 700; text-decoration: none; }
+  .how { color: #5a3d28; font-size: .95rem; margin-top: 6px; }
+  .sum { display: block; font-size: .75rem; word-break: break-all; color: #7a5a40; margin-top: 4px; }
+</style>

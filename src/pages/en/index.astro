@@ -1,4 +1,6 @@
 ---
+import Downloads from '../../components/Downloads.astro';
+import News from '../../components/News.astro';
 import Gallery from '../../components/Gallery.astro';
 const t = {
   title: 'Tridevyatoe Tsarstvo',
@@ -40,13 +42,12 @@ const ru = '/tridevyatoe-releases/';
       <a class="lang" href={ru}>Русский</a>
       <h1>{t.title}</h1>
       <p class="tagline">{t.tagline}</p>
-      <p><span class="btn" aria-disabled="true">{t.download}</span></p>
-      <p class="soon">{t.downloadSoon}</p>
     </header>
     <section><h2>{t.about}</h2><p>{t.aboutText}</p></section>
+    <section><h2>{t.download}</h2><Downloads lang="en" /></section>
     <section><h2>{t.platforms}</h2><p>Android, Windows, Linux.</p></section>
     <section><h2>{t.screens}</h2><Gallery lang="en" title={t.screens} /></section>
-    <section><h2>{t.news}</h2><p class="soon">{t.newsSoon}</p></section>
+    <section><h2>{t.news}</h2><News lang="en" /></section>
     <footer><p class="soon">{t.footer}</p></footer>
   </body>
 </html>

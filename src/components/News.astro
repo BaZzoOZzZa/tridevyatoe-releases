@@ -1,0 +1,18 @@
+---
+import { news } from '../data/news';
+const { lang = 'ru' } = Astro.props;
+---
+<ul class="news">
+  {news.map((n) => (
+    <li>
+      <time datetime={n.date}>{n.date}</time> · <strong>{n.version}</strong>
+      <h3>{n.title[lang]}</h3>
+      <p>{n.text[lang]}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  .news { list-style: none; padding: 0; display: grid; gap: 14px; }
+  .news time { color: #7a5a40; font-size: .9rem; }
+  .news h3 { margin: 4px 0; font-size: 1.1rem; }
+</style>
