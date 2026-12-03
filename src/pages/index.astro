@@ -1,0 +1,51 @@
+---
+const t = {
+  title: 'Тридевятое царство',
+  tagline: 'Игра по мотивам славянских сказок и былин. Остров Буян ждёт героев.',
+  download: 'Скачать',
+  downloadSoon: 'Скоро — первый публичный выпуск ещё не опубликован',
+  about: 'Об игре',
+  aboutText: 'Игра строится на славянском фольклоре: былинные герои, народные сказки и остров Буян.',
+  platforms: 'Платформы',
+  news: 'Новости и версии',
+  newsSoon: 'Здесь появятся заметки о выпусках.',
+  screens: 'Скриншоты',
+  screensSoon: 'Скриншоты и видео появятся перед первым публичным выпуском.',
+  footer: 'Код игры закрыт. Здесь публикуются только сайт и клиентские сборки.',
+};
+const en = '/en/';
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.tagline} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <style>
+      :root { --bg:#fbf6ea; --ink:#3b2516; --accent:#c8502f; --muted:#7a5a40; }
+      body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+      header, section, footer { max-width:880px; margin:0 auto; padding:28px 20px; }
+      h1 { font-size:2.4rem; margin:0 0 8px; color:var(--accent); }
+      .tagline { font-size:1.15rem; color:var(--muted); }
+      .btn { display:inline-block; padding:12px 22px; border-radius:10px; background:#b9b1a0; color:#fff; font-weight:700; }
+      .soon { color:var(--muted); font-size:.95rem; }
+      .lang { float:right; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="lang" href={en}>English</a>
+      <h1>{t.title}</h1>
+      <p class="tagline">{t.tagline}</p>
+      <p><span class="btn" aria-disabled="true">{t.download}</span></p>
+      <p class="soon">{t.downloadSoon}</p>
+    </header>
+    <section><h2>{t.about}</h2><p>{t.aboutText}</p></section>
+    <section><h2>{t.platforms}</h2><p>Android, Windows, Linux.</p></section>
+    <section><h2>{t.screens}</h2><p class="soon">{t.screensSoon}</p></section>
+    <section><h2>{t.news}</h2><p class="soon">{t.newsSoon}</p></section>
+    <footer><p class="soon">{t.footer}</p></footer>
+  </body>
+</html>
