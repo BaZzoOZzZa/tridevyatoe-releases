@@ -1,0 +1,70 @@
+---
+import catalog from '../data/game/catalog.json';
+const byClass = (id: number) => catalog.skills.filter((s) => s.class_id === id);
+const nameOf = (id: number) => catalog.classes.find((c) => c.id === id)?.name ?? '';
+const noDesc = catalog.skills.filter((s) => !s.description).length;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Информация об игре — Тридевятое царство</title>
+    <style>
+      :root { --bg:#fbf6ea; --ink:#3b2516; --accent:#c8502f; --muted:#7a5a40; --line:#e3d3b5; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, sans-serif; line-height:1.5; }
+      main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+      h1, h2 { color: var(--accent); }
+      a { color: var(--accent); }
+      .muted { color: var(--muted); }
+      table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+      th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      details { border-bottom: 1px solid var(--line); padding: 8px 0; }
+      summary { cursor: pointer; font-weight: 600; }
+      .skill { margin: 8px 0 14px 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../">← На главную</a></p>
+      <h1>Информация об игре</h1>
+
+      <h2>Квесты</h2>
+      <p>В игре {catalog.quests_count} квестов.</p>
+
+      <h2>Классы и профессии</h2>
+      <p class="muted">Открывается — с какого уровня героя доступен класс. Родитель — класс, из которого он получается.</p>
+      <table>
+        <tr><th>Класс</th><th>Открывается</th><th>Родитель</th><th>Умений</th></tr>
+        {catalog.classes.map((c) => (
+          <tr>
+            <td>{c.name}</td>
+            <td>{c.class_level} ур.</td>
+            <td>{c.parent === null ? '—' : nameOf(c.parent)}</td>
+            <td>{byClass(c.id).length}</td>
+          </tr>
+        ))}
+      </table>
+
+      <h2>Умения</h2>
+      <p class="muted">Для каждого уровня умения указаны SP и минимальный уровень героя. У {noDesc} из {catalog.skills.length} строк описания в данных игры нет. Значки вида {'{power}'} — числа, которые игра подставляет в окне умений; их подстановка ещё не добавлена.</p>
+      {catalog.classes.map((c) => (
+        <details>
+          <summary>{c.name} — {byClass(c.id).length} умений</summary>
+          {byClass(c.id).map((s) => (
+            <div class="skill">
+              <strong>{s.name}</strong>
+              {s.description ? <p>{s.description}</p> : <p class="muted">Описание не задано.</p>}
+              <table>
+                <tr><th>Уровень</th><th>SP</th><th>Мин. уровень героя</th></tr>
+                {s.levels.map((l) => (
+                  <tr><td>{l.level}</td><td>{l.sp}</td><td>{l.min_level}</td></tr>
+                ))}
+              </table>
+            </div>
+          ))}
+        </details>
+      ))}
+    </main>
+  </body>
+</html>
