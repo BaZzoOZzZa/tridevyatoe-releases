@@ -2,12 +2,12 @@ export type Item = { date: string; version: string; title: { ru: string; en: str
 
 export const news: Item[] = [
   {
-    date: '2026-12-07',
-    version: '0.18.0-rc.5',
-    title: { ru: 'Тестовая сборка 0.18.0-rc.5', en: 'Test build 0.18.0-rc.5' },
+    date: '2026-12-10',
+    version: '0.19.0-rc.1',
+    title: { ru: 'Тестовая сборка 0.19.0-rc.1', en: 'Test build 0.19.0-rc.1' },
     text: {
-      ru: 'Новое: на телефоне умение можно назначить на кнопку «Атака» (настройки → «Кнопка «Атака»»). Сборки для Android, Linux и Windows из одной версии. Что изменилось — в заметках к релизу.',
-      en: 'New: on phones a skill can be assigned to the "Attack" button (Settings → "Attack button"). Android, Linux and Windows builds are from the same version. See the release notes for changes.',
+      ru: 'Все герои перерисованы в стиле жителей Буяна: круглая голова, простое доброе лицо, сочные цвета и узнаваемые метки классов — шишак Богатыря, звёздный колпак Чародея, кувалда Кузнеца. Броня на новых телах пока может сидеть неточно. Сборки Android, Linux и Windows — одной версии, подробности в заметках к выпуску.',
+      en: 'All heroes are redrawn in the style of Buyan townsfolk: round heads, simple friendly faces, juicy colours and clear class marks — the Bogatyr helmet, the Charodey starry hat, the Smith hammer. Armour may not fit the new bodies perfectly yet. Android, Linux and Windows builds share one version; see the release notes for details.',
     },
   },
 ];
