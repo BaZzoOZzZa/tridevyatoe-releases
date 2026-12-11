@@ -2,12 +2,12 @@ export type Item = { date: string; version: string; title: { ru: string; en: str
 
 export const news: Item[] = [
   {
-    date: '2026-12-10',
-    version: '0.19.0-rc.1',
-    title: { ru: 'Тестовая сборка 0.19.0-rc.1', en: 'Test build 0.19.0-rc.1' },
+    date: '2026-12-11',
+    version: '0.19.1-rc.1',
+    title: { ru: 'Тестовая сборка 0.19.1-rc.1', en: 'Test build 0.19.1-rc.1' },
     text: {
-      ru: 'Все герои перерисованы в стиле жителей Буяна: круглая голова, простое доброе лицо, сочные цвета и узнаваемые метки классов — шишак Богатыря, звёздный колпак Чародея, кувалда Кузнеца. Броня на новых телах пока может сидеть неточно. Сборки Android, Linux и Windows — одной версии, подробности в заметках к выпуску.',
-      en: 'All heroes are redrawn in the style of Buyan townsfolk: round heads, simple friendly faces, juicy colours and clear class marks — the Bogatyr helmet, the Charodey starry hat, the Smith hammer. Armour may not fit the new bodies perfectly yet. Android, Linux and Windows builds share one version; see the release notes for details.',
+      ru: 'У героев теперь ровный тон лица и рук, без полосы тени по лицу. Умения всех классов выровнены по уровням: у каждой линии к 80-му примерно одинаковое число умений, без долгих перерывов; старые умения сняты с полным возвратом очков. Исправлены тёмные фигурки на Android. Сборки Android, Linux и Windows — одной версии, подробности в заметках к выпуску.',
+      en: 'Heroes now have an even skin tone on face and hands, without a shadow band across the face. Skills of all classes are rebalanced by level: every line gets about the same number of skills by level 80, without long gaps; retired skills are removed with a full skill-point refund. Dark figures on Android are fixed. Android, Linux and Windows builds share one version; see the release notes.',
     },
   },
 ];

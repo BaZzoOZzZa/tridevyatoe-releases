@@ -1,30 +1,30 @@
-// Тестовая сборка 0.19.0-rc.1: файлы — в пре-релизе tridevyatoe-releases. Подключается только к тестовому серверу.
-const base = 'https://github.com/BaZzoOZzZa/tridevyatoe-releases/releases/download/v0.19.0-rc.1/';
+// Тестовая сборка 0.19.1-rc.1: файлы — в пре-релизе tridevyatoe-releases. Подключается только к тестовому серверу.
+const base = 'https://github.com/BaZzoOZzZa/tridevyatoe-releases/releases/download/v0.19.1-rc.1/';
 
 export const build = {
-  version: '0.19.0-rc.1',
+  version: '0.19.1-rc.1',
   channel: { ru: 'Тестовая сборка', en: 'Test build' },
-  releaseUrl: 'https://github.com/BaZzoOZzZa/tridevyatoe-releases/releases/tag/v0.19.0-rc.1',
+  releaseUrl: 'https://github.com/BaZzoOZzZa/tridevyatoe-releases/releases/tag/v0.19.1-rc.1',
   files: [
     {
       platform: { ru: 'Android', en: 'Android' },
-      name: 'tridevyatoe-0.19.0-rc.1.apk',
+      name: 'tridevyatoe-0.19.1-rc.1.apk',
       size: '192 МБ',
-      sha256: '2fcc7d04fa8dce4dc022607620af31a2427442f3dc93e7eb95c6241c76e5152a',
+      sha256: 'eb630d4ec7e83cf4bfc702f6a6ddb458adaf83badf95cd42a5c022e561dc784d',
       howto: { ru: 'Установить APK (разрешите установку из файла).', en: 'Install the APK (allow installs from this file).' },
     },
     {
       platform: { ru: 'Windows', en: 'Windows' },
-      name: 'tridevyatoe-0.19.0-rc.1-windows-x64.zip',
+      name: 'tridevyatoe-0.19.1-rc.1-windows-x64.zip',
       size: '273 МБ',
-      sha256: '4f9ee3578ca3840de4212086009644149ee7e29b7f951b1ae9394183855f97c9',
+      sha256: '4c320e4341332b2250b40194b78330ae1157fdf62ec283ce8dce0f4102105649',
       howto: { ru: 'Распаковать и запустить Tridevyatoe.exe.', en: 'Unzip and run Tridevyatoe.exe.' },
     },
     {
       platform: { ru: 'Linux', en: 'Linux' },
-      name: 'tridevyatoe-0.19.0-rc.1-linux-x86_64.tar.gz',
+      name: 'tridevyatoe-0.19.1-rc.1-linux-x86_64.tar.gz',
       size: '272 МБ',
-      sha256: 'ecf4f1f51eae2226ba2f79c93c18fa2da490c268d662d7ff84090fbb80872e77',
+      sha256: 'f202815f92093e705c479ceddc0e4c9760d90cbbd14d2c2f86ec3a7baeea11bf',
       howto: { ru: 'Распаковать и запустить Linux/Tridevyatoe.x86_64.', en: 'Extract and run Linux/Tridevyatoe.x86_64.' },
     },
   ].map((f) => ({ ...f, url: base + f.name })),
