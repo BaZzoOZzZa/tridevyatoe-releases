@@ -2,6 +2,15 @@ export type Item = { date: string; version: string; title: { ru: string; en: str
 
 export const news: Item[] = [
   {
+    date: '2026-12-13',
+    version: '0.20.0-rc.1',
+    title: { ru: 'Тестовая сборка 0.20.0-rc.1', en: 'Test build 0.20.0-rc.1' },
+    text: {
+      ru: 'Большое обновление для телефона: исправлены управление, диалоги, клавиатура и переходы между окнами, кнопки общения стали крупнее, пазл и погоня удобнее для пальцев. Сданные поручения больше не теряются после входа. При первом запуске выберите в настройках сервер «Тестовый». Сборки Android, Linux и Windows — одной версии, подробности в заметках к выпуску.',
+      en: 'A big update for phones: controls, dialogues, the keyboard and switching between windows are fixed, talk buttons are larger, and the puzzle and chase are easier to play by touch. Turned-in errands are no longer lost after logging in. On first launch, pick the "Test" server in settings. Android, Linux and Windows builds share one version; see the release notes for details.',
+    },
+  },
+  {
     date: '2026-12-11',
     version: '0.19.1-rc.1',
     title: { ru: 'Тестовая сборка 0.19.1-rc.1', en: 'Test build 0.19.1-rc.1' },
