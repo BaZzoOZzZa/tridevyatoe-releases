@@ -2,6 +2,15 @@ export type Item = { date: string; version: string; title: { ru: string; en: str
 
 export const news: Item[] = [
   {
+    date: '2026-12-14',
+    version: '0.20.0-rc.2',
+    title: { ru: 'Тестовая сборка 0.20.0-rc.2', en: 'Test build 0.20.0-rc.2' },
+    text: {
+      ru: 'Двенадцать заданий, включая цепочку «Гуси-лебеди», теперь проходят в Лукоморье. На телефоне уведомления больше не закрывают героя, а на карте проще разглядеть цель и расстояние до неё. При первом запуске игра сама выбирает тестовый сервер.',
+      en: 'Twelve quests, including the Geese-Swans story, now take place in Lukomorye. On phones, quest updates no longer cover your character, and the map makes it easier to see your destination and how far away it is. The game selects the test server on first launch.',
+    },
+  },
+  {
     date: '2026-12-13',
     version: '0.20.0-rc.1',
     title: { ru: 'Тестовая сборка 0.20.0-rc.1', en: 'Test build 0.20.0-rc.1' },
