@@ -2,7 +2,11 @@
 import catalog from '../data/game/catalog.json';
 const byClass = (id: number) => catalog.skills.filter((s) => s.class_id === id);
 const nameOf = (id: number) => catalog.classes.find((c) => c.id === id)?.name ?? '';
-const noDesc = catalog.skills.filter((s) => !s.description).length;
+const questRanks: Record<string, { title: string; minLevel: number; previous?: boolean }> = {
+  '21102:1': { title: 'Первые силки', minLevel: 20 },
+  '21104:2': { title: 'Чужой схрон', minLevel: 24, previous: true },
+  '21341:4': { title: 'Чужая шкура', minLevel: 52, previous: true },
+};
 ---
 <!doctype html>
 <html lang="ru">
@@ -47,19 +51,26 @@ const noDesc = catalog.skills.filter((s) => !s.description).length;
       </table>
 
       <h2>Умения</h2>
-      <p class="muted">Для каждого уровня умения указаны SP и минимальный уровень героя. У {noDesc} из {catalog.skills.length} строк описания в данных игры нет. Значки вида {'{power}'} — числа, которые игра подставляет в окне умений; их подстановка ещё не добавлена.</p>
+      <p class="muted">В обычных строках указаны цена в SP и минимальный уровень обучения. Ранги за задания отмечены отдельно. 0 SP не означает свободную покупку у наставника. Для некоторых умений описание пока не опубликовано. Обозначение {'{power}'} в описании заменяет число.</p>
       {catalog.classes.map((c) => (
         <details>
           <summary>{c.name} — {byClass(c.id).length} умений</summary>
           {byClass(c.id).map((s) => (
             <div class="skill">
               <strong>{s.name}</strong>
-              {s.description ? <p>{s.description}</p> : <p class="muted">Описание не задано.</p>}
+              {s.description && <p>{s.description}</p>}
               <table>
-                <tr><th>Уровень</th><th>SP</th><th>Мин. уровень героя</th></tr>
-                {s.levels.map((l) => (
-                  <tr><td>{l.level}</td><td>{l.sp}</td><td>{l.min_level}</td></tr>
-                ))}
+                <tr><th>Ранг</th><th>SP или задание</th><th>Мин. уровень героя</th></tr>
+                {s.levels.map((l) => {
+                  const quest = questRanks[`${s.skill_id}:${l.level}`];
+                  return (
+                    <tr>
+                      <td>{l.level}</td>
+                      <td>{quest ? `Задание «${quest.title}»${quest.previous ? ' (нужен предыдущий ранг)' : ''}` : l.sp}</td>
+                      <td>{quest?.minLevel ?? l.min_level}</td>
+                    </tr>
+                  );
+                })}
               </table>
             </div>
           ))}

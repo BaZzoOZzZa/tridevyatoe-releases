@@ -266,7 +266,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -296,122 +296,6 @@
    ],
    "name": "Кольчуга по описи",
    "skill_id": 142
-  },
-  {
-   "class_id": 0,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 0,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 0,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 0,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 0,
@@ -606,7 +490,7 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 19,
+     "min_level": 17,
      "sp": 1300
     },
     {
@@ -691,6 +575,141 @@
    ],
    "name": "Удар в челюсть",
    "skill_id": 20012
+  },
+  {
+   "class_id": 0,
+   "description": "",
+   "key": "p2040.boec.perehvat",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Прикрыть товарища",
+   "skill_id": 22000
+  },
+  {
+   "class_id": 0,
+   "description": "",
+   "key": "p2040.boec.otvetny_zamah",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 40,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 3,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 4,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 5,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ответный замах",
+   "skill_id": 22001
+  },
+  {
+   "class_id": 0,
+   "description": "",
+   "key": "p2040.boec.smena_karaula",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 2,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Смена караула",
+   "skill_id": 22002
+  },
+  {
+   "class_id": 0,
+   "description": "",
+   "key": "p2040.boec.ves_kolchugi",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Вес кольчуги",
+   "skill_id": 22003
+  },
+  {
+   "class_id": 0,
+   "description": "",
+   "key": "p2040.boec.zastavny_krug",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Заставный круг",
+   "skill_id": 22004
   },
   {
    "class_id": 1,
@@ -788,7 +807,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -818,122 +837,6 @@
    ],
    "name": "Кольчуга по описи",
    "skill_id": 142
-  },
-  {
-   "class_id": 1,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 1,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 1,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 1,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 1,
@@ -1084,6 +987,177 @@
   },
   {
    "class_id": 1,
+   "description": "Илья сиднем сидел тридцать три года и встал богатырём. Бойцу столько не дают, но привал засчитывается в стаж: сидя здоровье +{#hp}, силы +{#mp} за каждые 3 секунды. С 28-го здоровье подтверждено справкой: +60 HP всегда.",
+   "key": "boec.prival",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 16,
+     "sp": 1300
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    }
+   ],
+   "name": "Привал",
+   "skill_id": 20006
+  },
+  {
+   "class_id": 1,
+   "description": "Начальство даёт по шапке за проступки, Боец — авансом. Удар долгий, с замахом, зато запоминается до следующей планёрки: +{power} к силе удара.",
+   "key": "boec.po_shapke",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 17,
+     "sp": 1300
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 7,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 8,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "По шапке",
+   "skill_id": 20007
+  },
+  {
+   "class_id": 1,
+   "description": "Последний довод в споре о смете: удар в челюсть, сила {power}. Враг четыре секунды клацает зубами и чаще мажет — точность −{acc}. Дальше спор продолжается в письменной форме.",
+   "key": "boec.udar_v_chelyust",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 20,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 7,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Удар в челюсть",
+   "skill_id": 20012
+  },
+  {
+   "class_id": 1,
+   "description": "",
+   "key": "p2040.boec.perehvat",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Прикрыть товарища",
+   "skill_id": 22000
+  },
+  {
+   "class_id": 1,
    "description": "Раззудись, плечо! Размахнись, рука! Косарь из песни косил траву, а Богатырь косит волокиту: красную ленту пауков-делопроизводителей и всех, кто в ней запутался, — широким взмахом в пяти шагах перед собой, без очереди. +{power} к силе удара каждому.",
    "key": "bogatyr.rubit_volokitu",
    "levels": [
@@ -1169,94 +1243,6 @@
    ],
    "name": "Тридцать четвёртый",
    "skill_id": 20005
-  },
-  {
-   "class_id": 1,
-   "description": "Илья сиднем сидел тридцать три года и встал богатырём. Бойцу столько не дают, но привал засчитывается в стаж: сидя здоровье +{#hp}, силы +{#mp} за каждые 3 секунды. С 28-го здоровье подтверждено справкой: +60 HP всегда.",
-   "key": "boec.prival",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 16,
-     "sp": 1300
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    }
-   ],
-   "name": "Привал",
-   "skill_id": 20006
-  },
-  {
-   "class_id": 1,
-   "description": "Начальство даёт по шапке за проступки, Боец — авансом. Удар долгий, с замахом, зато запоминается до следующей планёрки: +{power} к силе удара.",
-   "key": "boec.po_shapke",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 19,
-     "sp": 1300
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 7,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 8,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "По шапке",
-   "skill_id": 20007
   },
   {
    "class_id": 1,
@@ -1381,100 +1367,50 @@
   },
   {
    "class_id": 1,
-   "description": "Последний довод в споре о смете: удар в челюсть, сила {power}. Враг четыре секунды клацает зубами и чаще мажет — точность −{acc}. Дальше спор продолжается в письменной форме.",
-   "key": "boec.udar_v_chelyust",
+   "description": "",
+   "key": "p2040.bogatyr.nakaz_druzhiny",
    "levels": [
     {
      "level": 1,
-     "min_level": 20,
-     "sp": 1500
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 7,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 8,
      "min_level": 76,
      "sp": 300000
     }
    ],
-   "name": "Удар в челюсть",
-   "skill_id": 20012
+   "name": "Наказ дружины",
+   "skill_id": 22007
   },
   {
-   "class_id": 10,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 1,
+   "description": "",
+   "key": "p2040.bogatyr.otrazit_napor",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 10,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 58,
+     "sp": 60000
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Отразить напор",
+   "skill_id": 22008
+  },
+  {
+   "class_id": 1,
+   "description": "",
+   "key": "p2040.bogatyr.ratnyy_proryv",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 70,
+     "sp": 120000
+    }
+   ],
+   "name": "Ратный прорыв",
+   "skill_id": 22009
   },
   {
    "class_id": 10,
@@ -1514,55 +1450,6 @@
    ],
    "name": "Посох выше головы",
    "skill_id": 249
-  },
-  {
-   "class_id": 10,
-   "description": "Ведун занимает у врага здоровье до получки — без процентов и без возврата: сила {power}. Сорок копеек с рубля идут ведуну, остальное — госпошлина Нави.",
-   "key": "vedun.dolzhok",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 10,
-     "sp": 550
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 1500
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 6,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 7,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 8,
-     "min_level": 68,
-     "sp": 120000
-    }
-   ],
-   "name": "Должок",
-   "skill_id": 1147
   },
   {
    "class_id": 10,
@@ -1621,7 +1508,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -1713,71 +1600,52 @@
   },
   {
    "class_id": 10,
-   "description": "",
-   "key": "common.remeslo_veshchey",
+   "description": "Ведун занимает у врага здоровье до получки — без процентов и без возврата: сила {power}. Сорок копеек с рубля идут ведуну, остальное — госпошлина Нави.",
+   "key": "vedun.dolzhok",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 10,
+     "sp": 550
     },
     {
      "level": 2,
      "min_level": 20,
-     "sp": 0
+     "sp": 1500
     },
     {
      "level": 3,
      "min_level": 28,
-     "sp": 0
+     "sp": 4500
     },
     {
      "level": 4,
      "min_level": 36,
-     "sp": 0
+     "sp": 11000
     },
     {
      "level": 5,
-     "min_level": 43,
-     "sp": 0
+     "min_level": 44,
+     "sp": 11000
     },
     {
      "level": 6,
-     "min_level": 49,
-     "sp": 0
+     "min_level": 52,
+     "sp": 32000
     },
     {
      "level": 7,
-     "min_level": 55,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
     },
     {
      "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
+     "min_level": 68,
+     "sp": 120000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 10,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Должок",
+   "skill_id": 1147
   },
   {
    "class_id": 10,
@@ -1884,7 +1752,7 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 19,
+     "min_level": 17,
      "sp": 1300
     },
     {
@@ -2005,52 +1873,100 @@
    "skill_id": 20111
   },
   {
-   "class_id": 11,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 10,
+   "description": "",
+   "key": "p2040.vedun.razmotat_chary",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 11,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 40,
+     "sp": 11000
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
+     "min_level": 52,
+     "sp": 32000
     },
     {
      "level": 3,
-     "min_level": 52,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
     },
     {
      "level": 4,
-     "min_level": 61,
-     "sp": 0
+     "min_level": 68,
+     "sp": 120000
     },
     {
      "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Размотать чары",
+   "skill_id": 22200
+  },
+  {
+   "class_id": 10,
+   "description": "",
+   "key": "p2040.vedun.uzor_sleda",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 2,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Узор следа",
+   "skill_id": 22201
+  },
+  {
+   "class_id": 10,
+   "description": "",
+   "key": "p2040.vedun.krivaya_tropa",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Кривая тропа",
+   "skill_id": 22202
+  },
+  {
+   "class_id": 10,
+   "description": "",
+   "key": "p2040.vedun.tikhoe_chtenie",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Тихое чтение",
+   "skill_id": 22203
   },
   {
    "class_id": 11,
@@ -2090,55 +2006,6 @@
    ],
    "name": "Посох выше головы",
    "skill_id": 249
-  },
-  {
-   "class_id": 11,
-   "description": "Ведун занимает у врага здоровье до получки — без процентов и без возврата: сила {power}. Сорок копеек с рубля идут ведуну, остальное — госпошлина Нави.",
-   "key": "vedun.dolzhok",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 7,
-     "sp": 250
-    },
-    {
-     "level": 2,
-     "min_level": 16,
-     "sp": 1300
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 6,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 7,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 8,
-     "min_level": 68,
-     "sp": 120000
-    }
-   ],
-   "name": "Должок",
-   "skill_id": 1147
   },
   {
    "class_id": 11,
@@ -2197,7 +2064,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -2240,115 +2107,52 @@
   },
   {
    "class_id": 11,
-   "description": "Жар-птица выдала перо под расписку и автограф для своего фан-клуба. Жжёт дальше и сильнее Сквозняка (сила {power}) — расписку, кстати, тоже.",
-   "key": "charodey.pero_zhar_ptitsy",
+   "description": "Ведун занимает у врага здоровье до получки — без процентов и без возврата: сила {power}. Сорок копеек с рубля идут ведуну, остальное — госпошлина Нави.",
+   "key": "vedun.dolzhok",
    "levels": [
     {
      "level": 1,
-     "min_level": 24,
-     "sp": 1500
+     "min_level": 7,
+     "sp": 250
     },
     {
      "level": 2,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 3,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 5,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 6,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 7,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Перо Жар-птицы",
-   "skill_id": 1220
-  },
-  {
-   "class_id": 11,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 16,
+     "sp": 1300
     },
     {
      "level": 3,
      "min_level": 28,
-     "sp": 0
+     "sp": 4500
     },
     {
      "level": 4,
      "min_level": 36,
-     "sp": 0
+     "sp": 11000
     },
     {
      "level": 5,
-     "min_level": 43,
-     "sp": 0
+     "min_level": 44,
+     "sp": 11000
     },
     {
      "level": 6,
-     "min_level": 49,
-     "sp": 0
+     "min_level": 52,
+     "sp": 32000
     },
     {
      "level": 7,
-     "min_level": 55,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
     },
     {
      "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
+     "min_level": 68,
+     "sp": 120000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 11,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Должок",
+   "skill_id": 1147
   },
   {
    "class_id": 11,
@@ -2535,6 +2339,89 @@
    ],
    "name": "Бабушкина вышивка",
    "skill_id": 20104
+  },
+  {
+   "class_id": 11,
+   "description": "Ведун вслух зачитывает врагу инструкцию по технике безопасности. На третьем пункте враг засыпает на {time} секунд; разбудить его может только удар. Рейд-боссы инструкцию подписали не читая.",
+   "key": "vedun.son",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 20,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Сон",
+   "skill_id": 20111
+  },
+  {
+   "class_id": 11,
+   "description": "Жар-птица выдала перо под расписку и автограф для своего фан-клуба. Жжёт дальше и сильнее Сквозняка (сила {power}) — расписку, кстати, тоже.",
+   "key": "charodey.pero_zhar_ptitsy",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 24,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 7,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Перо Жар-птицы",
+   "skill_id": 1220
   },
   {
    "class_id": 11,
@@ -2712,52 +2599,36 @@
   },
   {
    "class_id": 11,
-   "description": "Ведун вслух зачитывает врагу инструкцию по технике безопасности. На третьем пункте враг засыпает на {time} секунд; разбудить его может только удар. Рейд-боссы инструкцию подписали не читая.",
-   "key": "vedun.son",
+   "description": "",
+   "key": "p2040.charodey.dvoistyy_uzor",
    "levels": [
     {
      "level": 1,
-     "min_level": 20,
-     "sp": 1500
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
+     "min_level": 58,
      "sp": 60000
     },
     {
-     "level": 7,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 8,
+     "level": 2,
      "min_level": 76,
      "sp": 300000
     }
    ],
-   "name": "Сон",
-   "skill_id": 20111
+   "name": "Двоистый узор",
+   "skill_id": 22206
+  },
+  {
+   "class_id": 11,
+   "description": "",
+   "key": "p2040.charodey.zapechatat_grozu",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 70,
+     "sp": 120000
+    }
+   ],
+   "name": "Запечатать грозу",
+   "skill_id": 22207
   },
   {
    "class_id": 15,
@@ -2865,7 +2736,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -3249,6 +3120,68 @@
    "skill_id": 20419
   },
   {
+   "class_id": 15,
+   "description": "",
+   "key": "p2040.travnik.sbor_po_rose",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 2,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Сбор по росе",
+   "skill_id": 22400
+  },
+  {
+   "class_id": 15,
+   "description": "",
+   "key": "p2040.travnik.otvar_ot_likha",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Отвар от лиха",
+   "skill_id": 22401
+  },
+  {
+   "class_id": 15,
+   "description": "",
+   "key": "p2040.travnik.koren_pod_nogami",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Корень под ногами",
+   "skill_id": 22402
+  },
+  {
    "class_id": 17,
    "description": "Травник ударяет посохом оземь и пускает звонкое солнечное слово (сила {power}): враг теряет 10% защиты от чар и 5% защиты от ударов на 10 секунд.",
    "key": "travnik.zvonkoe_slovo",
@@ -3354,7 +3287,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -3622,6 +3555,123 @@
   },
   {
    "class_id": 17,
+   "description": "[Бег] Попутный ветер подгоняет дружину в спину на 20 минут: бег +{run}.",
+   "key": "travnik.poputny_veter",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 20,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Попутный ветер",
+   "skill_id": 20418
+  },
+  {
+   "class_id": 17,
+   "description": "Травник знает, когда какую траву рвать: в зельеварении мастерство на ступень выше, пятая часть трав остаётся нетронутой, а лучшая ступень варки выпадает чаще. Само ремесло нужно изучить по свитку.",
+   "key": "travnik.travovarenie",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 24,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Травоварение",
+   "skill_id": 20419
+  },
+  {
+   "class_id": 17,
+   "description": "Травник прикладывает к врагу компресс из мяты, ромашки и январского сквозняка. Врага знобит 10 секунд: бег −15%, удары на 10% медленнее. Чай с малиной в услугу не входит.",
+   "key": "travnik.oznob",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Озноб",
+   "skill_id": 20417
+  },
+  {
+   "class_id": 17,
    "description": "Знахарь черпает из двух заветных склянок: мёртвая вода стягивает раны, а живая поднимает всю дружину вокруг, мгновенно восстанавливая {power} HP и ещё по {hot} HP каждые 3 секунды в течение 15 секунд.",
    "key": "znahar.myortvaya_i_zhivaya_voda",
    "levels": [
@@ -3825,91 +3875,36 @@
   },
   {
    "class_id": 17,
-   "description": "[Бег] Попутный ветер подгоняет дружину в спину на 20 минут: бег +{run}.",
-   "key": "travnik.poputny_veter",
+   "description": "Раскрывает над дружиной золотой Покров Берегини: мгновенно восстанавливает {power} HP всем соратникам и на 12 секунд повышает физическую и магическую защиту отряда на {def%}%.",
+   "key": "znahar.pokrov_beregini",
    "levels": [
     {
      "level": 1,
-     "min_level": 20,
-     "sp": 1500
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
      "min_level": 60,
      "sp": 60000
     },
     {
-     "level": 7,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 8,
+     "level": 2,
      "min_level": 76,
      "sp": 300000
     }
    ],
-   "name": "Попутный ветер",
-   "skill_id": 20418
+   "name": "Покров Берегини",
+   "skill_id": 20416
   },
   {
    "class_id": 17,
-   "description": "Травник знает, когда какую траву рвать: в зельеварении мастерство на ступень выше, пятая часть трав остаётся нетронутой, а лучшая ступень варки выпадает чаще. Само ремесло нужно изучить по свитку.",
-   "key": "travnik.travovarenie",
+   "description": "",
+   "key": "p2040.znahar.bereginy_otvet",
    "levels": [
     {
      "level": 1,
-     "min_level": 24,
-     "sp": 1500
-    },
-    {
-     "level": 2,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 3,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 5,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 6,
-     "min_level": 68,
+     "min_level": 70,
      "sp": 120000
     }
    ],
-   "name": "Травоварение",
-   "skill_id": 20419
+   "name": "Ответ Берегини",
+   "skill_id": 22405
   },
   {
    "class_id": 22,
@@ -3991,129 +3986,13 @@
   },
   {
    "class_id": 22,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 22,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 22,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 22,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
-  },
-  {
-   "class_id": 22,
    "description": "В былине Илью поили трижды: после второго ковша силы стало столько, что землю бы повернул, третий её убавил. Бойцу по технике безопасности наливают только второй: сразу {power}% здоровья и запас сверху (+{maxHp%}%) на две минуты.",
    "key": "boec.vtoroy_kovsh",
    "levels": [
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -4342,7 +4221,7 @@
   },
   {
    "class_id": 22,
-   "description": "Тихо открыть схрон с замком до {power} ранга без потерь.",
+   "description": "Тихо открыть схрон с замком до {power} ранга без потерь. Старшие ранги сокращают время взлома и расход MP.",
    "key": "lovchiy.otmychka",
    "levels": [
     {
@@ -4561,6 +4440,102 @@
    "skill_id": 21108
   },
   {
+   "class_id": 22,
+   "description": "",
+   "key": "p2040.lovchiy.sledopyt",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 3,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 4,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 5,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Читать след",
+   "skill_id": 22100
+  },
+  {
+   "class_id": 22,
+   "description": "",
+   "key": "p2040.lovchiy.perebezhka",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 2,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Перебежка",
+   "skill_id": 22101
+  },
+  {
+   "class_id": 22,
+   "description": "",
+   "key": "p2040.lovchiy.storozhkiy_vystrel",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Сторожкий выстрел",
+   "skill_id": 22102
+  },
+  {
+   "class_id": 22,
+   "description": "",
+   "key": "p2040.lovchiy.tihaya_tetiva",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Тихая тетива",
+   "skill_id": 22103
+  },
+  {
    "class_id": 23,
    "description": "Строевая подготовка по казённому образцу: «держи остриём от себя». Атака ×1,085 и +{pAtk}. С 28-го с мечом или дубиной атака ещё +4,5.",
    "key": "boec.boevaya_vyuchka",
@@ -4640,129 +4615,13 @@
   },
   {
    "class_id": 23,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 23,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 23,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 23,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
-  },
-  {
-   "class_id": 23,
    "description": "В былине Илью поили трижды: после второго ковша силы стало столько, что землю бы повернул, третий её убавил. Бойцу по технике безопасности наливают только второй: сразу {power}% здоровья и запас сверху (+{maxHp%}%) на две минуты.",
    "key": "boec.vtoroy_kovsh",
    "levels": [
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -4988,6 +4847,55 @@
    ],
    "name": "Затаиться",
    "skill_id": 21103
+  },
+  {
+   "class_id": 23,
+   "description": "Тихо открыть схрон с замком до {power} ранга без потерь. Старшие ранги сокращают время взлома и расход MP.",
+   "key": "lovchiy.otmychka",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 20,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 7,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 8,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Отмычка",
+   "skill_id": 21104
   },
   {
    "class_id": 23,
@@ -5320,120 +5228,18 @@
    "skill_id": 21117
   },
   {
-   "class_id": 31,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 23,
+   "description": "Шанс {bonus}% получить один дополнительный предмет из профессионально открытого схрона.",
+   "key": "lihodey.legkie_ruki",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 31,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 31,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
      "min_level": 70,
-     "sp": 0
+     "sp": 120000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 31,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Лёгкие руки",
+   "skill_id": 21118
   },
   {
    "class_id": 31,
@@ -5531,7 +5337,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -5749,120 +5555,222 @@
    "skill_id": 21207
   },
   {
-   "class_id": 32,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 31,
+   "description": "",
+   "key": "p2040.skomoroh.ritm_otveta",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 32,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 19,
+     "sp": 1300
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    }
+   ],
+   "name": "Ритм ответа",
+   "skill_id": 22700
+  },
+  {
+   "class_id": 31,
+   "description": "",
+   "key": "p2040.skomoroh.pereklichka",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 24,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 7,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Перекличка",
+   "skill_id": 22701
+  },
+  {
+   "class_id": 31,
+   "description": "",
+   "key": "p2040.skomoroh.sbit_takt",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
     },
     {
      "level": 3,
      "min_level": 52,
-     "sp": 0
+     "sp": 32000
     },
     {
      "level": 4,
-     "min_level": 61,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Сбить такт",
+   "skill_id": 22702
+  },
+  {
+   "class_id": 31,
+   "description": "",
+   "key": "p2040.skomoroh.khorovodny_shag",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 40,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 3,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 4,
+     "min_level": 68,
+     "sp": 120000
     },
     {
      "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Хороводный шаг",
+   "skill_id": 22703
   },
   {
-   "class_id": 32,
+   "class_id": 31,
    "description": "",
-   "key": "common.remeslo_veshchey",
+   "key": "p2040.skomoroh.podkhvat",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 52,
+     "sp": 32000
     },
     {
      "level": 2,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
     },
     {
      "level": 3,
-     "min_level": 28,
-     "sp": 0
+     "min_level": 68,
+     "sp": 120000
     },
     {
      "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
+     "min_level": 76,
+     "sp": 300000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
+   "name": "Подхват",
+   "skill_id": 22704
   },
   {
-   "class_id": 32,
+   "class_id": 31,
    "description": "",
-   "key": "common.remeslo",
+   "key": "p2040.skomoroh.peredykh_mezh_strok",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
     }
    ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Передых между строк",
+   "skill_id": 22705
+  },
+  {
+   "class_id": 31,
+   "description": "",
+   "key": "p2040.skomoroh.peregovor",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Переговор",
+   "skill_id": 22706
   },
   {
    "class_id": 32,
@@ -5960,7 +5868,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -6176,6 +6084,45 @@
    ],
    "name": "В такт",
    "skill_id": 21207
+  },
+  {
+   "class_id": 32,
+   "description": "",
+   "key": "p2040.skomoroh.ritm_otveta",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 19,
+     "sp": 1300
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    }
+   ],
+   "name": "Ритм ответа",
+   "skill_id": 22700
   },
   {
    "class_id": 32,
@@ -6446,120 +6393,70 @@
    "skill_id": 21219
   },
   {
-   "class_id": 34,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 32,
+   "description": "",
+   "key": "p2040.guslyar.otzvuk",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 34,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 64,
+     "sp": 120000
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Отзвук",
+   "skill_id": 22709
   },
   {
-   "class_id": 34,
+   "class_id": 32,
    "description": "",
-   "key": "common.remeslo_veshchey",
+   "key": "p2040.guslyar.otvet_struny",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ответ струны",
+   "skill_id": 22710
+  },
+  {
+   "class_id": 32,
+   "description": "",
+   "key": "p2040.guslyar.lad_raznykh_golosov",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 58,
+     "sp": 60000
     },
     {
      "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
+     "min_level": 76,
+     "sp": 300000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
+   "name": "Лад разных голосов",
+   "skill_id": 22711
   },
   {
-   "class_id": 34,
+   "class_id": 32,
    "description": "",
-   "key": "common.remeslo",
+   "key": "p2040.guslyar.pesnya_na_razluke",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 70,
+     "sp": 120000
     }
    ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Песня на разлуке",
+   "skill_id": 22712
   },
   {
    "class_id": 34,
@@ -6657,7 +6554,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -6873,6 +6770,45 @@
    ],
    "name": "В такт",
    "skill_id": 21207
+  },
+  {
+   "class_id": 34,
+   "description": "",
+   "key": "p2040.skomoroh.ritm_otveta",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 19,
+     "sp": 1300
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    }
+   ],
+   "name": "Ритм ответа",
+   "skill_id": 22700
   },
   {
    "class_id": 34,
@@ -7162,120 +7098,51 @@
    "skill_id": 21226
   },
   {
-   "class_id": 44,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 34,
+   "description": "",
+   "key": "p2040.plyasun.perestup",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 44,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Переступ",
+   "skill_id": 22713
   },
   {
-   "class_id": 44,
+   "class_id": 34,
    "description": "",
-   "key": "common.remeslo_veshchey",
+   "key": "p2040.plyasun.krug_zashchity",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 58,
+     "sp": 60000
     },
     {
      "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
+     "min_level": 76,
+     "sp": 300000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
+   "name": "Круг защиты",
+   "skill_id": 22714
   },
   {
-   "class_id": 44,
+   "class_id": 34,
    "description": "",
-   "key": "common.remeslo",
+   "key": "p2040.plyasun.posledniy_pritop",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 70,
+     "sp": 120000
     }
    ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Последний притоп",
+   "skill_id": 22715
   },
   {
    "class_id": 44,
@@ -7383,7 +7250,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -7627,7 +7494,7 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 19,
+     "min_level": 17,
      "sp": 1300
     },
     {
@@ -7699,120 +7566,139 @@
    "skill_id": 20209
   },
   {
-   "class_id": 45,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 44,
+   "description": "",
+   "key": "p2040.uhar.vstrechnyy_shag",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 45,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 32,
+     "sp": 4500
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
+     "min_level": 44,
+     "sp": 11000
     },
     {
      "level": 3,
      "min_level": 52,
-     "sp": 0
+     "sp": 32000
     },
     {
      "level": 4,
-     "min_level": 61,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Встречный шаг",
+   "skill_id": 22500
+  },
+  {
+   "class_id": 44,
+   "description": "",
+   "key": "p2040.uhar.razgulyay",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 40,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 3,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 4,
+     "min_level": 68,
+     "sp": 120000
     },
     {
      "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Разгуляй",
+   "skill_id": 22501
   },
   {
-   "class_id": 45,
+   "class_id": 44,
    "description": "",
-   "key": "common.remeslo_veshchey",
+   "key": "p2040.uhar.khvat_za_poyas",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 52,
+     "sp": 32000
     },
     {
      "level": 2,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
     },
     {
      "level": 3,
-     "min_level": 28,
-     "sp": 0
+     "min_level": 68,
+     "sp": 120000
     },
     {
      "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
+     "min_level": 76,
+     "sp": 300000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
+   "name": "Хват за пояс",
+   "skill_id": 22502
   },
   {
-   "class_id": 45,
+   "class_id": 44,
    "description": "",
-   "key": "common.remeslo",
+   "key": "p2040.uhar.gulyay_ruka",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
     }
    ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Гуляй, рука",
+   "skill_id": 22503
+  },
+  {
+   "class_id": 44,
+   "description": "",
+   "key": "p2040.uhar.ukhar_ne_sdast",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ухарь не сдаст",
+   "skill_id": 22504
   },
   {
    "class_id": 45,
@@ -7920,7 +7806,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -8164,7 +8050,7 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 19,
+     "min_level": 17,
      "sp": 1300
     },
     {
@@ -8234,6 +8120,45 @@
    ],
    "name": "Рубаха нараспашку",
    "skill_id": 20209
+  },
+  {
+   "class_id": 45,
+   "description": "",
+   "key": "p2040.uhar.vstrechnyy_shag",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Встречный шаг",
+   "skill_id": 22500
   },
   {
    "class_id": 45,
@@ -8459,120 +8384,37 @@
    "skill_id": 20227
   },
   {
-   "class_id": 47,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 45,
+   "description": "",
+   "key": "p2040.krushitel.kamen_po_travke",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 47,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 58,
+     "sp": 60000
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Камень по травке",
+   "skill_id": 22507
   },
   {
-   "class_id": 47,
+   "class_id": 45,
    "description": "",
-   "key": "common.remeslo_veshchey",
+   "key": "p2040.krushitel.otdacha_molota",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
      "min_level": 70,
-     "sp": 0
+     "sp": 120000
     }
    ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 47,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
+   "name": "Отдача молота",
+   "skill_id": 22508
   },
   {
    "class_id": 47,
@@ -8680,7 +8522,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -8909,6 +8751,45 @@
   },
   {
    "class_id": 47,
+   "description": "",
+   "key": "p2040.uhar.vstrechnyy_shag",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Встречный шаг",
+   "skill_id": 22500
+  },
+  {
+   "class_id": 47,
    "description": "Кулак у кулачника налит свинцом и стучится без предупреждения. Быстрый удар кастетами по одной цели: +{power} к силе удара.",
    "key": "kulachnik.svintsovy_kulak",
    "levels": [
@@ -9123,6 +9004,25 @@
   },
   {
    "class_id": 47,
+   "description": "",
+   "key": "p2040.uhar.khvat_za_poyas",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 70,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Хват за пояс",
+   "skill_id": 22502
+  },
+  {
+   "class_id": 47,
    "description": "Мозоли на костяшках — как медали: с кастетами сила удара ещё на {pAtk%}% больше, замах быстрее на {spd%}%, крит чаще.",
    "key": "kulachnik.mozolisty_kulak",
    "levels": [
@@ -9136,52 +9036,42 @@
    "skill_id": 20217
   },
   {
-   "class_id": 49,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 47,
+   "description": "",
+   "key": "p2040.kulachnik.korotkiy_shag",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 49,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 46,
+     "sp": 11000
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Короткий шаг",
+   "skill_id": 22509
+  },
+  {
+   "class_id": 47,
+   "description": "",
+   "key": "p2040.kulachnik.otvet_na_promakh",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 58,
+     "sp": 60000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ответ на промах",
+   "skill_id": 22510
   },
   {
    "class_id": 49,
@@ -9279,7 +9169,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -9319,74 +9209,6 @@
    ],
    "name": "Подорожник",
    "skill_id": 1216
-  },
-  {
-   "class_id": 49,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 49,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 49,
@@ -9673,52 +9495,178 @@
    "skill_id": 21306
   },
   {
-   "class_id": 50,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
+   "class_id": 49,
+   "description": "",
+   "key": "p2040.gromnik.pechat_nepogody",
    "levels": [
     {
      "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 50,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
+     "min_level": 28,
+     "sp": 4500
     },
     {
      "level": 2,
-     "min_level": 40,
-     "sp": 0
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Печать непогоды",
+   "skill_id": 22300
+  },
+  {
+   "class_id": 49,
+   "description": "",
+   "key": "p2040.gromnik.khod_tuchi",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
     },
     {
      "level": 3,
      "min_level": 52,
-     "sp": 0
+     "sp": 32000
     },
     {
      "level": 4,
-     "min_level": 61,
-     "sp": 0
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ход тучи",
+   "skill_id": 22301
+  },
+  {
+   "class_id": 49,
+   "description": "",
+   "key": "p2040.gromnik.obryv_primety",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 3,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 4,
+     "min_level": 68,
+     "sp": 120000
     },
     {
      "level": 5,
      "min_level": 76,
-     "sp": 0
+     "sp": 300000
     }
    ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
+   "name": "Обрыв приметы",
+   "skill_id": 22302
+  },
+  {
+   "class_id": 49,
+   "description": "",
+   "key": "p2040.gromnik.gromovoy_krug",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 2,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Громовой круг",
+   "skill_id": 22303
+  },
+  {
+   "class_id": 49,
+   "description": "",
+   "key": "p2040.gromnik.pamyat_bubna",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Память бубна",
+   "skill_id": 22304
+  },
+  {
+   "class_id": 49,
+   "description": "",
+   "key": "p2040.gromnik.chutyo_roda",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Чутьё рода",
+   "skill_id": 22305
   },
   {
    "class_id": 50,
@@ -9816,7 +9764,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -9856,74 +9804,6 @@
    ],
    "name": "Подорожник",
    "skill_id": 1216
-  },
-  {
-   "class_id": 50,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 50,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 50,
@@ -10162,27 +10042,154 @@
   },
   {
    "class_id": 50,
+   "description": "Вне боя ставит один костёр на две минуты. Своему отряду в восьми метрах возвращает 1% запаса здоровья и маны раз в три секунды, только вне боя. Новый костёр заменяет прежний. Обряды и костёр доступны из действий вне боя.",
+   "key": "gromnik.kostrishche",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 20,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 7,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 8,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Кострище",
+   "skill_id": 21306
+  },
+  {
+   "class_id": 50,
+   "description": "",
+   "key": "p2040.gromnik.pechat_nepogody",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Печать непогоды",
+   "skill_id": 22300
+  },
+  {
+   "class_id": 50,
+   "description": "",
+   "key": "p2040.gromnik.khod_tuchi",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ход тучи",
+   "skill_id": 22301
+  },
+  {
+   "class_id": 50,
    "description": "На шесть секунд обнаруживает скрытых врагов в восьми метрах по правилам видимости и сопротивления. Урона не наносит, сквозь стены не видит.",
    "key": "gromnik.yavny_sled",
    "levels": [
     {
      "level": 1,
-     "min_level": 40,
-     "sp": 11000
-    },
-    {
-     "level": 2,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 3,
-     "min_level": 60,
+     "min_level": 58,
      "sp": 60000
     },
     {
+     "level": 2,
+     "min_level": 62,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 66,
+     "sp": 120000
+    },
+    {
      "level": 4,
-     "min_level": 68,
+     "min_level": 70,
      "sp": 120000
     },
     {
@@ -10193,55 +10200,6 @@
    ],
    "name": "Явный след",
    "skill_id": 21305
-  },
-  {
-   "class_id": 50,
-   "description": "Вне боя ставит один костёр на две минуты. Своему отряду в восьми метрах возвращает 1% запаса здоровья и маны раз в три секунды, только вне боя. Новый костёр заменяет прежний. Обряды и костёр доступны из действий вне боя.",
-   "key": "gromnik.kostrishche",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 1500
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 7,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 8,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Кострище",
-   "skill_id": 21306
   },
   {
    "class_id": 50,
@@ -10284,7 +10242,7 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 40,
+     "min_level": 44,
      "sp": 11000
     },
     {
@@ -10318,27 +10276,27 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 40,
-     "sp": 11000
-    },
-    {
-     "level": 2,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 3,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 4,
-     "min_level": 68,
+     "min_level": 70,
      "sp": 120000
     },
     {
-     "level": 5,
+     "level": 2,
+     "min_level": 72,
+     "sp": 120000
+    },
+    {
+     "level": 3,
+     "min_level": 74,
+     "sp": 120000
+    },
+    {
+     "level": 4,
      "min_level": 76,
+     "sp": 300000
+    },
+    {
+     "level": 5,
+     "min_level": 78,
      "sp": 300000
     }
    ],
@@ -10381,8 +10339,8 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 56,
-     "sp": 60000
+     "min_level": 64,
+     "sp": 120000
     },
     {
      "level": 2,
@@ -10453,54 +10411,6 @@
   },
   {
    "class_id": 51,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 51,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 51,
    "description": "Посох у ведуна выше головы — пока это единственное, что у него выше головы. Магия ×1,17 и +{mAtk}.",
    "key": "vedun.posokh",
    "levels": [
@@ -10595,7 +10505,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -10635,74 +10545,6 @@
    ],
    "name": "Подорожник",
    "skill_id": 1216
-  },
-  {
-   "class_id": 51,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 51,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 51,
@@ -10941,40 +10783,6 @@
   },
   {
    "class_id": 51,
-   "description": "На шесть секунд обнаруживает скрытых врагов в восьми метрах по правилам видимости и сопротивления. Урона не наносит, сквозь стены не видит.",
-   "key": "gromnik.yavny_sled",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 40,
-     "sp": 11000
-    },
-    {
-     "level": 2,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 3,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 4,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Явный след",
-   "skill_id": 21305
-  },
-  {
-   "class_id": 51,
    "description": "Вне боя ставит один костёр на две минуты. Своему отряду в восьми метрах возвращает 1% запаса здоровья и маны раз в три секунды, только вне боя. Новый костёр заменяет прежний. Обряды и костёр доступны из действий вне боя.",
    "key": "gromnik.kostrishche",
    "levels": [
@@ -11024,6 +10832,118 @@
   },
   {
    "class_id": 51,
+   "description": "",
+   "key": "p2040.gromnik.pechat_nepogody",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Печать непогоды",
+   "skill_id": 22300
+  },
+  {
+   "class_id": 51,
+   "description": "",
+   "key": "p2040.gromnik.khod_tuchi",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ход тучи",
+   "skill_id": 22301
+  },
+  {
+   "class_id": 51,
+   "description": "На шесть секунд обнаруживает скрытых врагов в восьми метрах по правилам видимости и сопротивления. Урона не наносит, сквозь стены не видит.",
+   "key": "gromnik.yavny_sled",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 58,
+     "sp": 60000
+    },
+    {
+     "level": 2,
+     "min_level": 62,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 66,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 70,
+     "sp": 120000
+    },
+    {
+     "level": 5,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Явный след",
+   "skill_id": 21305
+  },
+  {
+   "class_id": 51,
    "description": "На двадцать секунд повышает силу удара отряда в восьми метрах на 12%. Делит девяностосекундный откат с Кличем стойкости и Громовым кличем; действует только сильнейший клич.",
    "key": "kobnik.natisk",
    "levels": [
@@ -11063,7 +10983,7 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 40,
+     "min_level": 44,
      "sp": 11000
     },
     {
@@ -11097,27 +11017,27 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 40,
-     "sp": 11000
-    },
-    {
-     "level": 2,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 3,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 4,
-     "min_level": 68,
+     "min_level": 70,
      "sp": 120000
     },
     {
-     "level": 5,
+     "level": 2,
+     "min_level": 72,
+     "sp": 120000
+    },
+    {
+     "level": 3,
+     "min_level": 74,
+     "sp": 120000
+    },
+    {
+     "level": 4,
      "min_level": 76,
+     "sp": 300000
+    },
+    {
+     "level": 5,
+     "min_level": 78,
      "sp": 300000
     }
    ],
@@ -11152,6 +11072,59 @@
    ],
    "name": "Порча",
    "skill_id": 21314
+  },
+  {
+   "class_id": 51,
+   "description": "Видимая форма на {duration} секунд: парение до {height} метра, сквозь существ, но не сквозь стены, двери и закрытые зоны. Вход {mp} маны, затем 2% максимальной маны раз в две секунды; физический урон −30%, магический +20%. Свои удары и умения доступны, обряды и любые действия с вещами запрещены. Сон, оглушение, смерть или та же кнопка завершают форму; откат идёт с выхода. Четвёртый ранг только за квест «Чужая шкура» с 52 уровня.",
+   "key": "kobnik.navya_ten",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 40,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 48,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Навья тень",
+   "skill_id": 21341
+  },
+  {
+   "class_id": 51,
+   "description": "Только в Навьей тени четвёртого ранга после «Чужой шкуры» с 52 уровня: три секунды канала в восьми метрах, цена 30% максимальной маны. На шестьдесят секунд управляет другим Громником, Кобником, Вождём или Запевалой. Чат остаётся владельцу; вещи, экономика и обряды запрещены. Пустое тело уязвимо: получает полуторный урон, потеря 20% его запаса здоровья прерывает захват. Все штрафы смерти и поражения жертвы сняты, ответственность за действия на захватчике; убийства без опыта и добычи. Откат тридцать минут, защита цели тридцать минут и пары два часа, включая перезаход.",
+   "key": "kobnik.vselenie",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 2,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Вселение",
+   "skill_id": 21342
   },
   {
    "class_id": 51,
@@ -11196,107 +11169,6 @@
    "skill_id": 21323
   },
   {
-   "class_id": 51,
-   "description": "Видимая форма на {duration} секунд: парение до {height} метра, сквозь существ, но не сквозь стены, двери и закрытые зоны. Вход {mp} маны, затем 2% максимальной маны раз в две секунды; физический урон −30%, магический +20%. Свои удары и умения доступны, обряды и любые действия с вещами запрещены. Сон, оглушение, смерть или та же кнопка завершают форму; откат идёт с выхода. Четвёртый ранг только за квест «Чужая шкура» с 52 уровня.",
-   "key": "kobnik.navya_ten",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 40,
-     "sp": 11000
-    },
-    {
-     "level": 2,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 3,
-     "min_level": 48,
-     "sp": 32000
-    },
-    {
-     "level": 4,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 5,
-     "min_level": 68,
-     "sp": 120000
-    }
-   ],
-   "name": "Навья тень",
-   "skill_id": 21341
-  },
-  {
-   "class_id": 51,
-   "description": "Только в Навьей тени четвёртого ранга после «Чужой шкуры» с 52 уровня: три секунды канала в восьми метрах, цена 30% максимальной маны. На шестьдесят секунд управляет другим Громником, Кобником, Вождём или Запевалой. Чат остаётся владельцу; вещи, экономика и обряды запрещены. Пустое тело уязвимо: получает полуторный урон, потеря 20% его запаса здоровья прерывает захват. Все штрафы смерти и поражения жертвы сняты, ответственность за действия на захватчике; убийства без опыта и добычи. Откат тридцать минут, защита цели тридцать минут и пары два часа, включая перезаход.",
-   "key": "kobnik.vselenie",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 2,
-     "min_level": 68,
-     "sp": 120000
-    }
-   ],
-   "name": "Вселение",
-   "skill_id": 21342
-  },
-  {
-   "class_id": 52,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 52,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
    "class_id": 52,
    "description": "Посох у ведуна выше головы — пока это единственное, что у него выше головы. Магия ×1,17 и +{mAtk}.",
    "key": "vedun.posokh",
@@ -11392,7 +11264,7 @@
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -11432,74 +11304,6 @@
    ],
    "name": "Подорожник",
    "skill_id": 1216
-  },
-  {
-   "class_id": 52,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 52,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 52,
@@ -11738,40 +11542,6 @@
   },
   {
    "class_id": 52,
-   "description": "На шесть секунд обнаруживает скрытых врагов в восьми метрах по правилам видимости и сопротивления. Урона не наносит, сквозь стены не видит.",
-   "key": "gromnik.yavny_sled",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 40,
-     "sp": 11000
-    },
-    {
-     "level": 2,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 3,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 4,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Явный след",
-   "skill_id": 21305
-  },
-  {
-   "class_id": 52,
    "description": "Вне боя ставит один костёр на две минуты. Своему отряду в восьми метрах возвращает 1% запаса здоровья и маны раз в три секунды, только вне боя. Новый костёр заменяет прежний. Обряды и костёр доступны из действий вне боя.",
    "key": "gromnik.kostrishche",
    "levels": [
@@ -11821,12 +11591,124 @@
   },
   {
    "class_id": 52,
+   "description": "",
+   "key": "p2040.gromnik.pechat_nepogody",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Печать непогоды",
+   "skill_id": 22300
+  },
+  {
+   "class_id": 52,
+   "description": "",
+   "key": "p2040.gromnik.khod_tuchi",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ход тучи",
+   "skill_id": 22301
+  },
+  {
+   "class_id": 52,
+   "description": "На шесть секунд обнаруживает скрытых врагов в восьми метрах по правилам видимости и сопротивления. Урона не наносит, сквозь стены не видит.",
+   "key": "gromnik.yavny_sled",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 58,
+     "sp": 60000
+    },
+    {
+     "level": 2,
+     "min_level": 62,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 66,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 70,
+     "sp": 120000
+    },
+    {
+     "level": 5,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Явный след",
+   "skill_id": 21305
+  },
+  {
+   "class_id": 52,
    "description": "На двадцать секунд повышает защиту отряда в восьми метрах на 12%. Общий откат девяносто секунд и единая семья с Кличем натиска и Громовым кличем: эффекты не складываются.",
    "key": "kobnik.stoykost",
    "levels": [
     {
      "level": 1,
-     "min_level": 40,
+     "min_level": 44,
      "sp": 11000
     },
     {
@@ -11860,27 +11742,27 @@
    "levels": [
     {
      "level": 1,
-     "min_level": 40,
-     "sp": 11000
-    },
-    {
-     "level": 2,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 3,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 4,
-     "min_level": 68,
+     "min_level": 70,
      "sp": 120000
     },
     {
-     "level": 5,
+     "level": 2,
+     "min_level": 72,
+     "sp": 120000
+    },
+    {
+     "level": 3,
+     "min_level": 74,
+     "sp": 120000
+    },
+    {
+     "level": 4,
      "min_level": 76,
+     "sp": 300000
+    },
+    {
+     "level": 5,
+     "min_level": 78,
      "sp": 300000
     }
    ],
@@ -11909,11 +11791,6 @@
     },
     {
      "level": 4,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 5,
      "min_level": 76,
      "sp": 300000
     }
@@ -11949,48 +11826,6 @@
    ],
    "name": "Сбор у костра",
    "skill_id": 21315
-  },
-  {
-   "class_id": 52,
-   "description": "На двенадцать секунд повышает силу удара отряда в восьми метрах на 15%. Заменяет слабый клич; общий откат девяносто секунд с кличами натиска и стойкости.",
-   "key": "zapevala.klich",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Громовой клич",
-   "skill_id": 21331
-  },
-  {
-   "class_id": 52,
-   "description": "Снимает только страх с одного союзника. Не даёт иммунитета, не снимает другие порчи и не воскрешает: на массовое очищение нужен Целитель.",
-   "key": "zapevala.duh",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Поднять дух",
-   "skill_id": 21332
-  },
-  {
-   "class_id": 52,
-   "description": "На восемь секунд ускоряет бег отряда в восьми метрах на 10%. Не снимает обездвиживание и не защищает от него.",
-   "key": "zapevala.shag",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Ровный шаг",
-   "skill_id": 21333
   },
   {
    "class_id": 52,
@@ -12046,6 +11881,48 @@
    "skill_id": 21342
   },
   {
+   "class_id": 52,
+   "description": "На двенадцать секунд повышает силу удара отряда в восьми метрах на 15%. Заменяет слабый клич; общий откат девяносто секунд с кличами натиска и стойкости.",
+   "key": "zapevala.klich",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Громовой клич",
+   "skill_id": 21331
+  },
+  {
+   "class_id": 52,
+   "description": "Снимает только страх с одного союзника. Не даёт иммунитета, не снимает другие порчи и не воскрешает: на массовое очищение нужен Целитель.",
+   "key": "zapevala.duh",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Поднять дух",
+   "skill_id": 21332
+  },
+  {
+   "class_id": 52,
+   "description": "На восемь секунд ускоряет бег отряда в восьми метрах на 10%. Не снимает обездвиживание и не защищает от него.",
+   "key": "zapevala.shag",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Ровный шаг",
+   "skill_id": 21333
+  },
+  {
    "class_id": 53,
    "description": "С поверженного моба с меткой «подлежит описи» изымается всё, что значится в акте: руда, уголь, окалина, чертежи.",
    "key": "umelets.iz_yatie_po_opisi",
@@ -12135,61 +12012,13 @@
   },
   {
    "class_id": 53,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 53,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 53,
    "description": "Умелец смотрит на моба не как на врага, а как на описываемое имущество. Метка «подлежит описи»: после боя «Изъятие по описи» заберёт с него добычу.",
    "key": "umelets.osmotr_s_pristrastiem",
    "levels": [
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -12229,74 +12058,6 @@
    ],
    "name": "Осмотр с пристрастием",
    "skill_id": 254
-  },
-  {
-   "class_id": 53,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 53,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 53,
@@ -12563,6 +12324,141 @@
    "skill_id": 20308
   },
   {
+   "class_id": 53,
+   "description": "",
+   "key": "p2040.umelets.podpor_dlya_dela",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Подпорка для дела",
+   "skill_id": 22600
+  },
+  {
+   "class_id": 53,
+   "description": "",
+   "key": "p2040.umelets.vzor_mastera",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 40,
+     "sp": 11000
+    },
+    {
+     "level": 2,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 3,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 4,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 5,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Взор мастера",
+   "skill_id": 22601
+  },
+  {
+   "class_id": 53,
+   "description": "",
+   "key": "p2040.umelets.raspinat_skoby",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 2,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 3,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 4,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Разнять скобы",
+   "skill_id": 22602
+  },
+  {
+   "class_id": 53,
+   "description": "",
+   "key": "p2040.umelets.probnyy_zamah",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Пробный замах",
+   "skill_id": 22603
+  },
+  {
+   "class_id": 53,
+   "description": "",
+   "key": "p2040.umelets.strakhovochnyy_klin",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Страховочный клин",
+   "skill_id": 22604
+  },
+  {
    "class_id": 54,
    "description": "С поверженного моба с меткой «подлежит описи» изымается всё, что значится в акте: руда, уголь, окалина, чертежи.",
    "key": "umelets.iz_yatie_po_opisi",
@@ -12652,61 +12548,13 @@
   },
   {
    "class_id": 54,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 54,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 54,
    "description": "Умелец смотрит на моба не как на врага, а как на описываемое имущество. Метка «подлежит описи»: после боя «Изъятие по описи» заберёт с него добычу.",
    "key": "umelets.osmotr_s_pristrastiem",
    "levels": [
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -12746,6 +12594,309 @@
    ],
    "name": "Осмотр с пристрастием",
    "skill_id": 254
+  },
+  {
+   "class_id": 54,
+   "description": "Умелец не спорит — он поправляет. Короткий удар молотом, топорищем или древком по одной цели: +{power} к силе удара. Каска потом сама выправится.",
+   "key": "umelets.kuvaldoy_po_kaske",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 7,
+     "sp": 250
+    },
+    {
+     "level": 2,
+     "min_level": 16,
+     "sp": 1300
+    },
+    {
+     "level": 3,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 4,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 6,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 7,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 8,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Кувалдой по каске",
+   "skill_id": 20301
+  },
+  {
+   "class_id": 54,
+   "description": "Обухом по макушке, как заклёпку в обруч: цель оглушена на 3 секунды (сила удара +{power}). Работает с молотом, кувалдой и древком.",
+   "key": "umelets.glukhoy_klyop",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 10,
+     "sp": 550
+    },
+    {
+     "level": 2,
+     "min_level": 20,
+     "sp": 1500
+    },
+    {
+     "level": 3,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 4,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 6,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 7,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 8,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Глухой клёп",
+   "skill_id": 20302
+  },
+  {
+   "class_id": 54,
+   "description": "Лямки подтянуть, пряжки сдвинуть — на 5 минут защита выше на {pDef%}%, запас здоровья больше на {#hp}, а поклажа тянет на {load%}% больше.",
+   "key": "umelets.podognat_remni",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 13,
+     "sp": 550
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 7,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 8,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Подогнать ремни",
+   "skill_id": 20305
+  },
+  {
+   "class_id": 54,
+   "description": "Рука помнит каждую рукоять: с молотом, кувалдой и древковым оружием сила удара больше на {pAtk%}%, а замах быстрее на {spd%}%.",
+   "key": "umelets.master_molota",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 16,
+     "sp": 1300
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    }
+   ],
+   "name": "Мастер молота и древка",
+   "skill_id": 20306
+  },
+  {
+   "class_id": 54,
+   "description": "Заклёпок на ней больше, чем дыр. Лёгкая броня даёт защиту +{lDef} и уклонение +{ev}, тяжёлая — защиту +{hDef} и запас здоровья +{#hp}.",
+   "key": "umelets.klyopanaya_zhiletka",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 19,
+     "sp": 1300
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    }
+   ],
+   "name": "Клёпаная жилетка",
+   "skill_id": 20307
+  },
+  {
+   "class_id": 54,
+   "description": "В короб влезает всё, что не прибито: в сумке и на складе на {inv} мест больше.",
+   "key": "umelets.shirokiy_korob",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 20,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 28,
+     "sp": 4500
+    },
+    {
+     "level": 3,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 5,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 6,
+     "min_level": 60,
+     "sp": 60000
+    }
+   ],
+   "name": "Широкий короб",
+   "skill_id": 20308
+  },
+  {
+   "class_id": 54,
+   "description": "",
+   "key": "p2040.umelets.podpor_dlya_dela",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Подпорка для дела",
+   "skill_id": 22600
   },
   {
    "class_id": 54,
@@ -12790,338 +12941,6 @@
    ],
    "name": "Сплошная инвентаризация",
    "skill_id": 302
-  },
-  {
-   "class_id": 54,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 54,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
-  },
-  {
-   "class_id": 54,
-   "description": "Умелец не спорит — он поправляет. Короткий удар молотом, топорищем или древком по одной цели: +{power} к силе удара. Каска потом сама выправится.",
-   "key": "umelets.kuvaldoy_po_kaske",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 7,
-     "sp": 250
-    },
-    {
-     "level": 2,
-     "min_level": 16,
-     "sp": 1300
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 6,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 7,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 8,
-     "min_level": 68,
-     "sp": 120000
-    }
-   ],
-   "name": "Кувалдой по каске",
-   "skill_id": 20301
-  },
-  {
-   "class_id": 54,
-   "description": "Обухом по макушке, как заклёпку в обруч: цель оглушена на 3 секунды (сила удара +{power}). Работает с молотом, кувалдой и древком.",
-   "key": "umelets.glukhoy_klyop",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 10,
-     "sp": 550
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 1500
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 6,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 7,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 8,
-     "min_level": 68,
-     "sp": 120000
-    }
-   ],
-   "name": "Глухой клёп",
-   "skill_id": 20302
-  },
-  {
-   "class_id": 54,
-   "description": "Лямки подтянуть, пряжки сдвинуть — на 5 минут защита выше на {pDef%}%, запас здоровья больше на {#hp}, а поклажа тянет на {load%}% больше.",
-   "key": "umelets.podognat_remni",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 13,
-     "sp": 550
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 7,
-     "min_level": 68,
-     "sp": 120000
-    },
-    {
-     "level": 8,
-     "min_level": 76,
-     "sp": 300000
-    }
-   ],
-   "name": "Подогнать ремни",
-   "skill_id": 20305
-  },
-  {
-   "class_id": 54,
-   "description": "Рука помнит каждую рукоять: с молотом, кувалдой и древковым оружием сила удара больше на {pAtk%}%, а замах быстрее на {spd%}%.",
-   "key": "umelets.master_molota",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 16,
-     "sp": 1300
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    }
-   ],
-   "name": "Мастер молота и древка",
-   "skill_id": 20306
-  },
-  {
-   "class_id": 54,
-   "description": "Заклёпок на ней больше, чем дыр. Лёгкая броня даёт защиту +{lDef} и уклонение +{ev}, тяжёлая — защиту +{hDef} и запас здоровья +{#hp}.",
-   "key": "umelets.klyopanaya_zhiletka",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 19,
-     "sp": 1300
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    }
-   ],
-   "name": "Клёпаная жилетка",
-   "skill_id": 20307
-  },
-  {
-   "class_id": 54,
-   "description": "В короб влезает всё, что не прибито: в сумке и на складе на {inv} мест больше.",
-   "key": "umelets.shirokiy_korob",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 1500
-    },
-    {
-     "level": 2,
-     "min_level": 28,
-     "sp": 4500
-    },
-    {
-     "level": 3,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 5,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 6,
-     "min_level": 60,
-     "sp": 60000
-    }
-   ],
-   "name": "Широкий короб",
-   "skill_id": 20308
   },
   {
    "class_id": 54,
@@ -13270,6 +13089,72 @@
    "skill_id": 20325
   },
   {
+   "class_id": 54,
+   "description": "",
+   "key": "p2040.dobytchik.razmetit_zalezh",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 64,
+     "sp": 120000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Разметить залежь",
+   "skill_id": 22607
+  },
+  {
+   "class_id": 54,
+   "description": "",
+   "key": "p2040.dobytchik.gryaznyy_otkhod",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Грязный отход",
+   "skill_id": 22608
+  },
+  {
+   "class_id": 54,
+   "description": "",
+   "key": "p2040.dobytchik.tsena_opyta",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 58,
+     "sp": 60000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Цена опыта",
+   "skill_id": 22609
+  },
+  {
+   "class_id": 54,
+   "description": "",
+   "key": "p2040.dobytchik.gurtovoy_nazhym",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 70,
+     "sp": 120000
+    }
+   ],
+   "name": "Гуртовой нажим",
+   "skill_id": 22610
+  },
+  {
    "class_id": 56,
    "description": "С поверженного моба с меткой «подлежит описи» изымается всё, что значится в акте: руда, уголь, окалина, чертежи.",
    "key": "umelets.iz_yatie_po_opisi",
@@ -13359,100 +13244,13 @@
   },
   {
    "class_id": 56,
-   "description": "До 10-го уровня смерть не отнимает опыта: новичкам везёт, пока они новички.",
-   "key": "common.novichkam_vezyot",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Новичкам везёт",
-   "skill_id": 194
-  },
-  {
-   "class_id": 56,
-   "description": "Допуск к оружию и доспехам своего разряда: штраф за снаряжение не по чину снят.",
-   "key": "common.dopusk",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 40,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 52,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 61,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 76,
-     "sp": 0
-    }
-   ],
-   "name": "Допуск: Добротный",
-   "skill_id": 239
-  },
-  {
-   "class_id": 56,
-   "description": "Негодную вещь — в горн: выходит окалина того же разряда, из неё куют заново. Чем выше ступень, тем более редкие вещи по плечу.",
-   "key": "kuznets.razbor_na_okalinu",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 24,
-     "sp": 1500
-    },
-    {
-     "level": 2,
-     "min_level": 36,
-     "sp": 11000
-    },
-    {
-     "level": 3,
-     "min_level": 44,
-     "sp": 11000
-    },
-    {
-     "level": 4,
-     "min_level": 52,
-     "sp": 32000
-    },
-    {
-     "level": 5,
-     "min_level": 60,
-     "sp": 60000
-    },
-    {
-     "level": 6,
-     "min_level": 68,
-     "sp": 120000
-    }
-   ],
-   "name": "Разбор на окалину",
-   "skill_id": 248
-  },
-  {
-   "class_id": 56,
    "description": "Умелец смотрит на моба не как на врага, а как на описываемое имущество. Метка «подлежит описи»: после боя «Изъятие по описи» заберёт с него добычу.",
    "key": "umelets.osmotr_s_pristrastiem",
    "levels": [
     {
      "level": 1,
      "min_level": 4,
-     "sp": 100
+     "sp": 20
     },
     {
      "level": 2,
@@ -13492,74 +13290,6 @@
    ],
    "name": "Осмотр с пристрастием",
    "skill_id": 254
-  },
-  {
-   "class_id": 56,
-   "description": "",
-   "key": "common.remeslo_veshchey",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    },
-    {
-     "level": 2,
-     "min_level": 20,
-     "sp": 0
-    },
-    {
-     "level": 3,
-     "min_level": 28,
-     "sp": 0
-    },
-    {
-     "level": 4,
-     "min_level": 36,
-     "sp": 0
-    },
-    {
-     "level": 5,
-     "min_level": 43,
-     "sp": 0
-    },
-    {
-     "level": 6,
-     "min_level": 49,
-     "sp": 0
-    },
-    {
-     "level": 7,
-     "min_level": 55,
-     "sp": 0
-    },
-    {
-     "level": 8,
-     "min_level": 62,
-     "sp": 0
-    },
-    {
-     "level": 9,
-     "min_level": 70,
-     "sp": 0
-    }
-   ],
-   "name": "Походное рукоделие",
-   "skill_id": 1320
-  },
-  {
-   "class_id": 56,
-   "description": "",
-   "key": "common.remeslo",
-   "levels": [
-    {
-     "level": 1,
-     "min_level": 1,
-     "sp": 0
-    }
-   ],
-   "name": "Книга бытовых ремёсел",
-   "skill_id": 1322
   },
   {
    "class_id": 56,
@@ -13827,6 +13557,84 @@
   },
   {
    "class_id": 56,
+   "description": "",
+   "key": "p2040.umelets.podpor_dlya_dela",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 32,
+     "sp": 4500
+    },
+    {
+     "level": 2,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 4,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 5,
+     "min_level": 68,
+     "sp": 120000
+    },
+    {
+     "level": 6,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Подпорка для дела",
+   "skill_id": 22600
+  },
+  {
+   "class_id": 56,
+   "description": "Негодную вещь — в горн: выходит окалина того же разряда, из неё куют заново. Чем выше ступень, тем более редкие вещи по плечу.",
+   "key": "kuznets.razbor_na_okalinu",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 24,
+     "sp": 1500
+    },
+    {
+     "level": 2,
+     "min_level": 36,
+     "sp": 11000
+    },
+    {
+     "level": 3,
+     "min_level": 44,
+     "sp": 11000
+    },
+    {
+     "level": 4,
+     "min_level": 52,
+     "sp": 32000
+    },
+    {
+     "level": 5,
+     "min_level": 60,
+     "sp": 60000
+    },
+    {
+     "level": 6,
+     "min_level": 68,
+     "sp": 120000
+    }
+   ],
+   "name": "Разбор на окалину",
+   "skill_id": 248
+  },
+  {
+   "class_id": 56,
    "description": "Молот с размаху, как по раскалённой заготовке: сила удара +{power}, а броня цели трещит по шву на 8 секунд — защита ниже на {pDef%}%.",
    "key": "kuznets.udar_s_nakovalni",
    "levels": [
@@ -13944,7 +13752,7 @@
   },
   {
    "class_id": 56,
-   "description": "Печной болван Кузи выходит из горна и служит хозяину десять минут: ходит следом, бьёт цель из паровой пушки и принимает приказы из окна слуги. Горн кормится окалиной и угольком.",
+   "description": "Печной болван Кузи идёт следом, стреляет из паровой пушки и слушается приказов из окна слуги. На призыв уйдёт одна Добротная окалина, затем до четырёх Заговорённых угольков. Служит до 10 минут в покое и около 5 при непрерывной атаке.",
    "key": "kuznets.samokhodny_bolvan",
    "levels": [
     {
@@ -13989,7 +13797,54 @@
    ],
    "name": "Двойная проковка",
    "skill_id": 20315
+  },
+  {
+   "class_id": 56,
+   "description": "",
+   "key": "p2040.kuznets.peregrev_gorna",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Перегрев горна",
+   "skill_id": 22611
+  },
+  {
+   "class_id": 56,
+   "description": "",
+   "key": "p2040.kuznets.okhladit_bolvana",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 58,
+     "sp": 60000
+    },
+    {
+     "level": 2,
+     "min_level": 76,
+     "sp": 300000
+    }
+   ],
+   "name": "Охладить болвана",
+   "skill_id": 22612
+  },
+  {
+   "class_id": 56,
+   "description": "",
+   "key": "p2040.kuznets.klepanyy_zaslon",
+   "levels": [
+    {
+     "level": 1,
+     "min_level": 70,
+     "sp": 120000
+    }
+   ],
+   "name": "Клёпаный заслон",
+   "skill_id": 22613
   }
  ],
- "quests_count": 461
+ "quests_count": 478
 }

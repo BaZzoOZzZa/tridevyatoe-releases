@@ -8,7 +8,8 @@ const t = {
   download: 'Download',
   downloadSoon: 'Coming soon — the first public release is not published yet',
   about: 'About the game',
-  aboutText: 'The game is built on Slavic folklore: epic heroes, folk tales and the island of Buyan.',
+  aboutText: 'Journey through fairy-tale lands from the island of Buyan through Lukomorye and Medograd to Khrustalny Grad and Temnoborye. Choose a profession, hunt in the wilds and escort caravans.',
+  guide: 'Game guide (in Russian)',
   platforms: 'Platforms',
   news: 'News and versions',
   newsSoon: 'Release notes will appear here.',
@@ -16,7 +17,10 @@ const t = {
   screensSoon: 'Screenshots and video will appear before the first public release.',
   footer: 'The game source is closed. This site and the client builds are the only public parts.',
 };
-const ru = '/tridevyatoe-releases/';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const ru = base;
+const en = `${base}en/`;
+const info = `${base}info/`;
 ---
 <!doctype html>
 <html lang="en">
@@ -26,6 +30,7 @@ const ru = '/tridevyatoe-releases/';
     <title>{t.title}</title>
     <meta name="description" content={t.tagline} />
     <link rel="alternate" hreflang="ru" href={ru} />
+    <link rel="alternate" hreflang="en" href={en} />
     <style>
       :root { --bg:#fbf6ea; --ink:#3b2516; --accent:#c8502f; --muted:#7a5a40; }
       body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
@@ -43,7 +48,7 @@ const ru = '/tridevyatoe-releases/';
       <h1>{t.title}</h1>
       <p class="tagline">{t.tagline}</p>
     </header>
-    <section><h2>{t.about}</h2><p>{t.aboutText}</p></section>
+    <section><h2>{t.about}</h2><p>{t.aboutText}</p><p><a href={info}>{t.guide}</a></p></section>
     <section><h2>{t.download}</h2><Downloads lang="en" /></section>
     <section><h2>{t.platforms}</h2><p>Android, Windows, Linux.</p></section>
     <section><h2>{t.screens}</h2><Gallery lang="en" title={t.screens} /></section>
