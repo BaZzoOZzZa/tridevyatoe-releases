@@ -21,7 +21,9 @@ const questRanks: Record<string, { title: string; minLevel: number; previous?: b
       h1, h2 { color: var(--accent); }
       a { color: var(--accent); }
       .muted { color: var(--muted); }
-      table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+      .table-scroll { max-width: 100%; overflow-x: auto; }
+      .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      table { border-collapse: collapse; width: 100%; min-width: max-content; margin: 8px 0 16px; }
       th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
       details { border-bottom: 1px solid var(--line); padding: 8px 0; }
       summary { cursor: pointer; font-weight: 600; }
@@ -38,17 +40,19 @@ const questRanks: Record<string, { title: string; minLevel: number; previous?: b
 
       <h2>Классы и профессии</h2>
       <p class="muted">Открывается — с какого уровня героя доступен класс. Родитель — класс, из которого он получается.</p>
-      <table>
-        <tr><th>Класс</th><th>Открывается</th><th>Родитель</th><th>Умений</th></tr>
-        {catalog.classes.map((c) => (
-          <tr>
-            <td>{c.name}</td>
-            <td>{c.class_level} ур.</td>
-            <td>{c.parent === null ? '—' : nameOf(c.parent)}</td>
-            <td>{byClass(c.id).length}</td>
-          </tr>
-        ))}
-      </table>
+      <div class="table-scroll" role="region" aria-label="Классы и профессии" tabindex="0">
+        <table>
+          <tr><th>Класс</th><th>Открывается</th><th>Родитель</th><th>Умений</th></tr>
+          {catalog.classes.map((c) => (
+            <tr>
+              <td>{c.name}</td>
+              <td>{c.class_level} ур.</td>
+              <td>{c.parent === null ? '—' : nameOf(c.parent)}</td>
+              <td>{byClass(c.id).length}</td>
+            </tr>
+          ))}
+        </table>
+      </div>
 
       <h2>Умения</h2>
       <p class="muted">В обычных строках указаны цена в SP и минимальный уровень обучения. Ранги за задания отмечены отдельно. 0 SP не означает свободную покупку у наставника. Для некоторых умений описание пока не опубликовано. Обозначение {'{power}'} в описании заменяет число.</p>
@@ -59,19 +63,21 @@ const questRanks: Record<string, { title: string; minLevel: number; previous?: b
             <div class="skill">
               <strong>{s.name}</strong>
               {s.description && <p>{s.description}</p>}
-              <table>
-                <tr><th>Ранг</th><th>SP или задание</th><th>Мин. уровень героя</th></tr>
-                {s.levels.map((l) => {
-                  const quest = questRanks[`${s.skill_id}:${l.level}`];
-                  return (
-                    <tr>
-                      <td>{l.level}</td>
-                      <td>{quest ? `Задание «${quest.title}»${quest.previous ? ' (нужен предыдущий ранг)' : ''}` : l.sp}</td>
-                      <td>{quest?.minLevel ?? l.min_level}</td>
-                    </tr>
-                  );
-                })}
-              </table>
+              <div class="table-scroll" role="region" aria-label={`Ранги умения «${s.name}»`} tabindex="0">
+                <table>
+                  <tr><th>Ранг</th><th>SP или задание</th><th>Мин. уровень героя</th></tr>
+                  {s.levels.map((l) => {
+                    const quest = questRanks[`${s.skill_id}:${l.level}`];
+                    return (
+                      <tr>
+                        <td>{l.level}</td>
+                        <td>{quest ? `Задание «${quest.title}»${quest.previous ? ' (нужен предыдущий ранг)' : ''}` : l.sp}</td>
+                        <td>{quest?.minLevel ?? l.min_level}</td>
+                      </tr>
+                    );
+                  })}
+                </table>
+              </div>
             </div>
           ))}
         </details>

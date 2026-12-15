@@ -2,6 +2,15 @@ export type Item = { date: string; version: string; title: { ru: string; en: str
 
 export const news: Item[] = [
   {
+    date: '2026-12-15',
+    version: '0.21.0-rc.1',
+    title: { ru: 'Путь в Хрустальный град и Темноборье', en: 'Set sail for Khrustalny Grad and Temnoborye' },
+    text: {
+      ru: 'С пристани Буяна теперь можно отплыть в Хрустальный град и Темноборье. В первом краю охотятся с 50-го уровня, а в окрестностях Огнеславля и Студенца можно вырасти до 80-го. На Буяне, в Лукоморье и Медограде появилось 96 новых охотничьих угодий.',
+      en: 'Ships now sail from Buyan to Khrustalny Grad and Temnoborye. Start hunting in Khrustalny Grad at level 50, then head north to Ogneslavl and Studenets to reach level 80. Buyan, Lukomorye and Medograd have 96 new hunting grounds.',
+    },
+  },
+  {
     date: '2026-12-14',
     version: '0.20.0-rc.2',
     title: { ru: 'Тестовая сборка 0.20.0-rc.2', en: 'Test build 0.20.0-rc.2' },
