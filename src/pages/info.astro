@@ -36,7 +36,7 @@ const questRanks: Record<string, { title: string; minLevel: number; previous?: b
       <h1>Информация об игре</h1>
 
       <h2>Квесты</h2>
-      <p>В игре {catalog.quests_count} квестов.</p>
+      <p>Всего заданий в каталоге — {catalog.quests_count}. Из них у NPC можно получить {catalog.quests_npc_count}, автоматических испытаний выучки — {catalog.quests_auto_count}, ещё {catalog.quests_disabled_count} отключены. Набор доступных заданий зависит от класса персонажа и условий каждого задания.</p>
 
       <h2>Классы и профессии</h2>
       <p class="muted">Открывается — с какого уровня героя доступен класс. Родитель — класс, из которого он получается.</p>

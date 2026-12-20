@@ -13846,5 +13846,8 @@
    "skill_id": 22613
   }
  ],
- "quests_count": 478
+ "quests_count": 522,
+ "quests_npc_count": 451,
+ "quests_auto_count": 63,
+ "quests_disabled_count": 8
 }

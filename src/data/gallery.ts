@@ -10,8 +10,8 @@ export const gallery: Shot[] = [
     src: 'gallery/mobile/01-login.png',
     alt: { ru: 'Экран входа', en: 'Login screen' },
     caption: {
-      ru: 'Экран входа: логин, пароль и выбор сервера (основной или тестовый). Версия клиента — в правом нижнем углу.',
-      en: 'Login screen: account, password and server choice (main or test). Client version is in the bottom-right corner.',
+      ru: 'Экран входа в клиенте 0.18.0-rc.1: аккаунт, пароль и настройки сервера. В актуальной версии боевой сервер выбирается автоматически.',
+      en: 'The login screen in client 0.18.0-rc.1: account, password and server settings. The current version selects the live server automatically.',
     },
   },
   {
@@ -34,8 +34,8 @@ export const gallery: Shot[] = [
     src: 'gallery/linux/01-login.png',
     alt: { ru: 'Linux: экран входа', en: 'Linux: login screen' },
     caption: {
-      ru: 'Linux-клиент (0.18.0-rc.1): экран входа в том же составе, что и на телефоне — аккаунт, пароль, «Настройки сервера». Снимок сделан до входа.',
-      en: 'Linux client (0.18.0-rc.1): the login screen — account, password, server settings, same as on phone. Taken before logging in.',
+      ru: 'Linux-клиент 0.18.0-rc.1: архивный экран входа с настройками сервера. В актуальной версии боевой сервер выбирается автоматически.',
+      en: 'Linux client 0.18.0-rc.1: the archived login screen with server settings. The current version selects the live server automatically.',
     },
   },
   {

@@ -1,11 +1,13 @@
 ---
 import { build } from '../data/downloads';
 const { lang = 'ru' } = Astro.props;
+const hasRelease = Boolean(build.releaseUrl);
+const hasSums = Boolean(build.sumsUrl);
 const t = lang === 'en'
   ? { title: 'Download', sums: 'SHA-256 checksums', note: build.note.en, release: 'Release page' }
   : { title: 'Скачать', sums: 'Контрольные суммы SHA-256', note: build.note.ru, release: 'Страница релиза' };
 ---
-<p><strong>{build.channel[lang]} {build.version}</strong> · <a href={build.releaseUrl}>{t.release}</a></p>
+<p><strong>{build.channel[lang]} {build.version}</strong>{hasRelease && <> · <a href={build.releaseUrl}>{t.release}</a></>}</p>
 <p class="note">{t.note}</p>
 <ul class="dl">
   {build.files.map((f) => (
@@ -16,7 +18,7 @@ const t = lang === 'en'
     </li>
   ))}
 </ul>
-<details><summary>{t.sums}</summary><p><a href={build.releaseUrl}>SHA256SUMS</a></p></details>
+{hasSums && <details><summary>{t.sums}</summary><p><a href={build.sumsUrl}>SHA256SUMS</a></p></details>}
 <style>
   .note { color: #7a5a40; }
   .dl { list-style: none; padding: 0; display: grid; gap: 14px; }

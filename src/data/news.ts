@@ -2,6 +2,15 @@ export type Item = { date: string; version: string; title: { ru: string; en: str
 
 export const news: Item[] = [
   {
+    date: '2026-12-21',
+    version: '0.21.0',
+    title: { ru: 'Новые кварталы, девять глав и рейсы к угодьям', en: 'New districts, nine chapters and hunting routes' },
+    text: {
+      ru: 'В Гвидоновом граде, Медограде, Хрустальном и Стольном градах появились новые улицы и кварталы, а за Мостовыми воротами — рыбацкий посад. Две истории посвящены вестовому ершу, три задания продолжают историю стекловаров. В Медограде, Хрустальном граде и Темноборье добавлены 36 заданий в девяти главах. Отдельное расследование «Зарубка поперёк долга» ведёт от Палаты весов к Янтарной шахте. Выясните, почему рудокопу Прохору записали два рейса под одной зарубкой. В обучении появился шестой урок «Учебный двор Скомороха». Извозчики пяти земель предлагают рейсы к 22 охотничьим угодьям. Змеиные горы стали цепью пиков, а пещера Чёрной гривы — кольцевым маршрутом. Сюжет «Конька-Горбунка» доступен и после превышения рекомендованного уровня, прежние условия сохранены.',
+      en: 'New streets and districts have appeared in Gvidonov Grad, Medograd, Khrustalny Grad and Stolny Grad, along with a fishing settlement beyond the Mostovye Gate. Two stories follow the messenger ruffe, while three quests continue the glassmakers\' story. Medograd, Khrustalny Grad and Temnoborye add 36 quests across nine chapters. A separate investigation, “A Mark Against the Debt,” takes you from the weighhouse to the amber mine. Find out why two ore runs were recorded under a single notch for Prokhor the miner. The opening tutorials now include a sixth lesson, “Skomorokh\'s Training Yard.” Drivers across five lands offer routes to 22 hunting grounds. The Zmeinye Mountains form a chain of peaks, and Chernaya Griva cave offers a loop route. The Humpbacked Horse keeps its existing requirements and remains available above the recommended level.',
+    },
+  },
+  {
     date: '2026-12-15',
     version: '0.21.0-rc.1',
     title: { ru: 'Путь в Хрустальный град и Темноборье', en: 'Set sail for Khrustalny Grad and Temnoborye' },
