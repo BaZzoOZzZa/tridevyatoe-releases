@@ -4,54 +4,53 @@ export type Shot = {
   caption: { ru: string; en: string };
 };
 
-// Скриншоты — клиент 0.18.0-rc.1 (Android). Тестовые имена и номера размыты.
 export const gallery: Shot[] = [
   {
-    src: 'gallery/mobile/01-login.png',
-    alt: { ru: 'Экран входа', en: 'Login screen' },
+    src: 'gallery/0.21.0/01-buyan.png',
+    alt: { ru: 'Персонаж у колодца в Ивановом селе', en: 'Character by the well in Ivanovo Selo' },
     caption: {
-      ru: 'Экран входа в клиенте 0.18.0-rc.1: аккаунт, пароль и настройки сервера. В актуальной версии боевой сервер выбирается автоматически.',
-      en: 'The login screen in client 0.18.0-rc.1: account, password and server settings. The current version selects the live server automatically.',
+      ru: 'Иваново село на Буяне. Клиент 0.21.0 для Linux, тестовый сервер.',
+      en: 'Ivanovo Selo on Buyan. Linux client 0.21.0 on the test server.',
     },
   },
   {
-    src: 'gallery/mobile/02-hero-select.png',
-    alt: { ru: 'Выбор героя', en: 'Hero selection' },
+    src: 'gallery/0.21.0/02-hero.png',
+    alt: { ru: 'Окно героя Ведуна', en: 'Vedun character window' },
     caption: {
-      ru: 'Выбор героя: портрет, класс и уровень персонажа. Кнопки «Войти этим героем», «Новый персонаж» и «Войти в мир».',
-      en: 'Hero selection: portrait, class and level. Buttons: enter with this hero, new character, enter the world.',
+      ru: 'Ведун 1-го уровня с посохом, ячейки снаряжения и характеристики.',
+      en: 'Level 1 Vedun with a staff, equipment slots and character stats.',
     },
   },
   {
-    src: 'gallery/mobile/03-world.png',
-    alt: { ru: 'Мир острова Буян', en: 'World of Buyan island' },
+    src: 'gallery/0.21.0/03-ostrog.png',
+    alt: { ru: 'Боец у ворот Долгового острога в Медограде', en: 'Fighter at the prison gates in Medograd' },
     caption: {
-      ru: 'Мир острова Буян: полоса здоровья героя, мини-карта со стрелкой к цели и задание от наставника. Справа внизу — кнопка действия: без выбранной цели она показывает «Следующая цель» или «Собрать», если рядом есть что подобрать.',
-      en: 'The world of Buyan island: health bar, minimap with an arrow to the target, a quest from a mentor. Bottom-right is the action button: with no target selected it shows "Next target" or "Gather" when there is something to pick up nearby.',
+      ru: 'За воротами Долгового острога начинается спуск в Янтарную шахту.',
+      en: 'Beyond the prison gates, the path descends into the Amber Mine.',
     },
   },
   {
-    src: 'gallery/linux/01-login.png',
-    alt: { ru: 'Linux: экран входа', en: 'Linux: login screen' },
+    src: 'gallery/0.21.0/04-guide.png',
+    alt: { ru: 'Игровой гайд Бойца', en: 'Fighter game guide' },
     caption: {
-      ru: 'Linux-клиент 0.18.0-rc.1: архивный экран входа с настройками сервера. В актуальной версии боевой сервер выбирается автоматически.',
-      en: 'Linux client 0.18.0-rc.1: the archived login screen with server settings. The current version selects the live server automatically.',
+      ru: 'Доступные профессии Бойца и кнопки «Показать путь» к наставникам.',
+      en: 'The Fighter’s guide shows available professions and routes to mentors.',
     },
   },
   {
-    src: 'gallery/linux/02-hero-select.png',
-    alt: { ru: 'Linux: выбор героя', en: 'Linux: hero selection' },
+    src: 'gallery/0.21.0/05-mine.png',
+    alt: { ru: 'Янтарная шахта с сенсорным управлением', en: 'Amber Mine with touch controls' },
     caption: {
-      ru: 'Linux: выбор героя — портрет и класс персонажа (Боец, 1 уровень). Кнопки «Войти этим героем», «Новый персонаж» и «Войти в мир».',
-      en: 'Linux: hero selection — portrait and class (Fighter, level 1). Buttons: enter with this hero, new character, enter the world.',
+      ru: 'Рудокоп Прохор в Янтарной шахте. Сенсорное управление на Linux.',
+      en: 'Prokhor the miner in the Amber Mine. Touch controls on Linux.',
     },
   },
   {
-    src: 'gallery/linux/03-world.png',
-    alt: { ru: 'Linux: мир острова Буян', en: 'Linux: world of Buyan island' },
+    src: 'gallery/0.21.0/06-map.png',
+    alt: { ru: 'Карта Медограда и Златогорья', en: 'Map of Medograd and Zlatogorye' },
     caption: {
-      ru: 'Linux: мир острова Буян — полоса здоровья героя, мини-карта, панель умений и кнопки «Атака» и «Цель». Стартовое обучение открыто в окне «Проводник».',
-      en: 'Linux: the world of Buyan island — health bar, minimap, skill bar and the "Attack" and "Target" buttons. The starter guide window is open.',
+      ru: 'Медоград и Златогорье. Золотой пунктир показывает путь на карте.',
+      en: 'Medograd and Zlatogorye. The dotted gold line marks the route.',
     },
   },
 ];
