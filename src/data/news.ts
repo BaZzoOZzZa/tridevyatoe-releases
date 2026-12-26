@@ -2,6 +2,15 @@ export type Item = { date: string; version: string; title: { ru: string; en: str
 
 export const news: Item[] = [
   {
+    date: '2026-12-26',
+    version: '0.24.0',
+    title: { ru: 'Новые облики Лешего, Тугарина и Джинна', en: 'A new look for Leshy, Tugarin and the Djinn' },
+    text: {
+      ru: 'У многих обитателей царства новый облик. Леший-хозяин, Тугарин-критик и Джинн теперь и двигаются иначе. На Буяне присмотритесь к берёзам и дозорным башням, а на пристани Медограда — к бочкам и банкам с мёдом. В Лукоморье загляните к рыбаку Ерофею. Теперь он придерживает удочку левой рукой.',
+      en: 'Many creatures across the realm have a new look. Leshy the Master, Tugarin the Critic and the Djinn move differently, too. Look for the new birches and watchtowers on Buyan, then spot the barrels and honey jars on the docks in Medograd. In Lukomorye, watch how Erofei steadies his fishing rod with his left hand.',
+    },
+  },
+  {
     date: '2026-12-21',
     version: '0.21.0',
     title: { ru: 'Новые кварталы, девять глав и рейсы к угодьям', en: 'New districts, nine chapters and hunting routes' },

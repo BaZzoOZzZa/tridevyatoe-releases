@@ -1,56 +1,74 @@
-export type Shot = {
-  src: string;
+import type { ImageMetadata } from 'astro';
+import road from '../assets/gallery/0.24.0/01-road.png';
+import fight from '../assets/gallery/0.24.0/02-fight.png';
+import forest from '../assets/gallery/0.24.0/03-forest.png';
+import erofey from '../assets/gallery/0.24.0/04-erofey.png';
+import pier from '../assets/gallery/0.24.0/05-pier.png';
+import rabbit from '../assets/gallery/0.24.0/06-rabbit.png';
+import hud from '../assets/gallery/0.24.0/07-hud.png';
+
+type Shot = {
+  src: ImageMetadata;
   alt: { ru: string; en: string };
   caption: { ru: string; en: string };
 };
 
+export const hero: Shot = {
+  src: fight,
+  alt: {
+    ru: 'Боец против бородатого Деда-Полевика в короне. Слева подступают полевички.',
+    en: 'A fighter faces the bearded, crowned Field Elder as little field spirits close in from the left.',
+  },
+  caption: { ru: 'Поединок с Дедом-Полевиком на Буяне', en: 'Facing the Field Elder on Buyan' },
+};
+
 export const gallery: Shot[] = [
   {
-    src: 'gallery/0.21.0/01-buyan.png',
-    alt: { ru: 'Персонаж у колодца в Ивановом селе', en: 'Character by the well in Ivanovo Selo' },
-    caption: {
-      ru: 'Иваново село на Буяне. Клиент 0.21.0 для Linux, тестовый сервер.',
-      en: 'Ivanovo Selo on Buyan. Linux client 0.21.0 on the test server.',
+    src: road,
+    alt: {
+      ru: 'Героиня в белой рубахе встречает Бабку Агафью между деревянными избами',
+      en: 'A hero in a white tunic meets Granny Agafya between log cabins',
     },
+    caption: { ru: 'Встреча в Ивановом селе', en: 'Meeting Granny Agafya in Ivanovo Selo' },
   },
   {
-    src: 'gallery/0.21.0/02-hero.png',
-    alt: { ru: 'Окно героя Ведуна', en: 'Vedun character window' },
-    caption: {
-      ru: 'Ведун 1-го уровня с посохом, ячейки снаряжения и характеристики.',
-      en: 'Level 1 Vedun with a staff, equipment slots and character stats.',
+    src: forest,
+    alt: {
+      ru: 'Старший волколак в зелёной броне стоит перед двумя ловчими среди берёз',
+      en: 'An elder werewolf in green armour stands in front of two hunters among the birches',
     },
+    caption: { ru: 'Волколаки Лешачьей дубравы', en: 'Werewolves of the Leshy Grove' },
   },
   {
-    src: 'gallery/0.21.0/03-ostrog.png',
-    alt: { ru: 'Боец у ворот Долгового острога в Медограде', en: 'Fighter at the prison gates in Medograd' },
-    caption: {
-      ru: 'За воротами Долгового острога начинается спуск в Янтарную шахту.',
-      en: 'Beyond the prison gates, the path descends into the Amber Mine.',
+    src: pier,
+    alt: {
+      ru: 'Ладья с лебединой головой и полосатым парусом у деревянных мостков',
+      en: 'A boat with a swan’s head on the prow and a striped sail beside a wooden pier',
     },
+    caption: { ru: 'Ладья Гвидона у пристани Буяна', en: 'Gvidon’s boat at the pier on Buyan' },
   },
   {
-    src: 'gallery/0.21.0/04-guide.png',
-    alt: { ru: 'Игровой гайд Бойца', en: 'Fighter game guide' },
-    caption: {
-      ru: 'Доступные профессии Бойца и кнопки «Показать путь» к наставникам.',
-      en: 'The Fighter’s guide shows available professions and routes to mentors.',
+    src: erofey,
+    alt: {
+      ru: 'Рыбак в зелёной шляпе держит удочку у бревенчатой избы',
+      en: 'A fisherman in a green hat holds a fishing rod beside a log cabin',
     },
+    caption: { ru: 'Ерофей в Тихой Заводи, Лукоморье', en: 'Erofei in Tikhaya Zavod, Lukomorye' },
   },
   {
-    src: 'gallery/0.21.0/05-mine.png',
-    alt: { ru: 'Янтарная шахта с сенсорным управлением', en: 'Amber Mine with touch controls' },
-    caption: {
-      ru: 'Рудокоп Прохор в Янтарной шахте. Сенсорное управление на Linux.',
-      en: 'Prokhor the miner in the Amber Mine. Touch controls on Linux.',
+    src: rabbit,
+    alt: {
+      ru: 'Длинноухий заяц с золотым колоском в зубах посреди зелёного поля',
+      en: 'A long-eared hare holds a golden ear of wheat in its teeth in a green field',
     },
+    caption: { ru: 'Завтрак Ушана', en: 'Ushan’s breakfast' },
   },
   {
-    src: 'gallery/0.21.0/06-map.png',
-    alt: { ru: 'Карта Медограда и Златогорья', en: 'Map of Medograd and Zlatogorye' },
-    caption: {
-      ru: 'Медоград и Златогорье. Золотой пунктир показывает путь на карте.',
-      en: 'Medograd and Zlatogorye. The dotted gold line marks the route.',
+    src: hud,
+    alt: {
+      ru: 'Боец и Дед-Полевик на поле. Вверху видны здоровье и мини-карта, внизу — умения.',
+      en: 'A fighter battles the Field Elder with health bars and a minimap above and skills below.',
     },
+    caption: { ru: 'Бой на меже глазами игрока', en: 'A player’s view of the fight at the field’s edge' },
   },
 ];
