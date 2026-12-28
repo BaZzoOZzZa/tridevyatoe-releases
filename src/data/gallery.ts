@@ -7,6 +7,8 @@ import pier from '../assets/gallery/0.24.0/05-pier.png';
 import rabbit from '../assets/gallery/0.24.0/06-rabbit.png';
 import hud from '../assets/gallery/0.24.0/07-hud.png';
 
+export const captureVersion = '0.24.0';
+
 type Shot = {
   src: ImageMetadata;
   alt: { ru: string; en: string };

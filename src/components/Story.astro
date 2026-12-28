@@ -1,0 +1,55 @@
+---
+import { story } from '../data/story';
+import { preview } from '../data/downloads';
+import tikhon from '../assets/portraits/tikhon.svg?url';
+import marfa from '../assets/portraits/marfa.svg?url';
+import zhuchka from '../assets/portraits/zhuchka.svg?url';
+import Icon from './Icon.astro';
+
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = lang === 'ru'
+  ? { tag: preview ? 'Анонс версии' : 'Версия', names:'Марфа, Дед Тихон и Жучка', notes:'Что изменилось' }
+  : { tag: preview ? 'Coming in' : 'Version', names:'Marfa, Grandpa Tikhon and Zhuchka', notes:'What’s new' };
+---
+<section class="wrap story" id="story" aria-labelledby="story-title">
+  <div class="cast" role="img" aria-label={t.names}>
+    <img src={marfa} alt="" width="182" height="182" />
+    <img src={tikhon} alt="" width="212" height="212" />
+    <img src={zhuchka} alt="" width="156" height="156" />
+  </div>
+  <div>
+    <strong>{t.tag} {story.version}</strong>
+    <h2 id="story-title">{story.title[lang]}</h2>
+    <p>{story.intro[lang]}</p>
+    <a href="#news">{t.notes}<Icon name="right" size={16} /></a>
+  </div>
+</section>
+<style>
+  .story {
+    display:grid; grid-template-columns:42% 1fr; gap:5%; align-items:center;
+    max-width:1100px; padding:44px 0; border-bottom:2px solid var(--line); scroll-margin-top:12px;
+  }
+  .cast { position:relative; aspect-ratio:2/1; isolation:isolate; }
+  .cast::before {
+    content:''; position:absolute; inset:-6% 3% 3%;
+    background:repeating-conic-gradient(from 6deg at 50% 100%, #f6a82a52 0deg 8deg, transparent 8deg 16deg),
+      radial-gradient(ellipse at 50% 100%, #f5af31 5%, #ffcc58aa 54%, transparent 76%);
+    mask-image:radial-gradient(ellipse 52% 100% at 50% 100%, black 70%, transparent);
+  }
+  .cast::after { content:''; position:absolute; bottom:0; left:2%; right:2%; height:5px; background:var(--ink); border-radius:100%; }
+  img { position:absolute; height:auto; bottom:0; filter:drop-shadow(0 3px 0 #e7ae56); }
+  img:first-child { left:3%; width:39%; }
+  img:nth-child(2) { z-index:1; left:27%; width:46%; }
+  img:last-child { right:5%; width:35%; }
+  strong { font:700 .93rem Rubik,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.075em; color:var(--red); }
+  h2 { justify-content:flex-start; margin:9px 0 16px; }
+  p { margin:0; font-size:1.0625rem; }
+  a { display:inline-flex; gap:6px; align-items:center; min-height:44px; margin-top:5px; font:700 1rem Rubik,system-ui,sans-serif; }
+  @media (max-width:760px) {
+    .story { grid-template-columns:minmax(0,1fr); gap:26px; padding:20px 0 32px; text-align:center; }
+    .cast { width:min(80%, 300px); margin:auto; }
+    h2 { justify-content:center; }
+    p { font-size:1rem; text-wrap:pretty; }
+  }
+</style>

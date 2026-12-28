@@ -1,0 +1,230 @@
+---
+import { Image } from 'astro:assets';
+import { gallery, hero } from '../data/gallery';
+import { clients, launchers, preview, release, showStory, size, version } from '../data/downloads';
+import { story } from '../data/story';
+import Icon from './Icon.astro';
+import ForestFrame from './ForestFrame.astro';
+import Flourish from './Flourish.astro';
+
+interface Props { lang: 'ru' | 'en'; title: string; tagline: string }
+const { lang, title, tagline } = Astro.props;
+const [first, second] = title.split(' ');
+const t = lang === 'ru' ? {
+  download:'Скачать игру', other:'Другие платформы', launcher:'Скачать лаунчер', direct:'Скачать для', version:'Версия',
+  prev:'Предыдущая сцена', next:'Следующая сцена', scenes:'Сцены из игры', screens:'Скриншоты',
+} : {
+  download:'Download game', other:'Other platforms', launcher:'Download launcher', direct:'Download for', version:'Version',
+  prev:'Previous scene', next:'Next scene', scenes:'In-game scenes', screens:'Screenshots',
+};
+const scenes = [hero, gallery[1], gallery[2]];
+const choices = clients.map(file => {
+  const launcher = launchers.find(l => l.platform === file.platform);
+  return {
+    file: launcher ?? file,
+    label: launcher ? t.launcher : `${t.direct} ${file.platform}`,
+    description: launcher ? `${file.platform} · ${version}` : `${t.version} ${version}`,
+  };
+});
+const badge = preview ? (lang === 'ru' ? 'Анонс' : 'Preview') : t.version;
+---
+<div class="hero">
+  <a class="vista" href="#screens">
+    <span class="sr">{t.screens}</span>
+    {scenes.map((scene, i) => (
+      <div class="slide" hidden={i !== 0}>
+        <Image src={scene.src} alt={scene.alt[lang]} format="webp" quality={90} width={1440}
+          widths={[640, 960, 1280, 1600, 2000]} sizes="(max-width:760px) 140vw, (max-width:1100px) 1230px, 94vw"
+          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} />
+      </div>
+    ))}
+  </a>
+  <div class="wash"></div>
+  <ForestFrame />
+  <div class="wrap story">
+    <div class="copy">
+      {showStory && (
+        <a class="teaser" href="#story">
+          {badge} {story.version} · {story.title[lang]}<Icon name="right" size={16} />
+        </a>
+      )}
+      <h1 aria-label={title}>
+        <span>{first}</span>
+        <span class="gold"><Flourish />{second}<Flourish /></span>
+      </h1>
+      <p>{tagline}</p>
+      <div class="actions">
+        <a class="primary" href={preview ? '#direct' : '#download'}>
+          <Icon name="download" size={30} />
+          <span>{t.download}<small>{t.version} {version}</small></span>
+        </a>
+        {choices.map(({ file, label, description }) => (
+          <a hidden class="primary" data-os={file.platform} href={release.assets + file.name}>
+            <Icon name="download" size={30} />
+            <span>{label}<small>{description} · {size(file.bytes, lang)}</small></span>
+          </a>
+        ))}
+        <a hidden class="other" href={preview ? '#direct' : '#download'}>{t.other}<Icon name="down" size={16} /></a>
+      </div>
+      <script is:inline>
+        {
+          const ua = navigator.userAgent;
+          const os = /Android/.test(ua) ? 'Android'
+            : /Windows NT/.test(ua) && /Win64|WOW64|x64/.test(ua) ? 'Windows x64'
+            : /Linux x86_64/.test(ua) ? 'Linux' : null;
+          const choice = os && document.querySelector(`.actions [data-os="${os}"]`);
+          if (choice) {
+            document.querySelector('.actions .primary')?.setAttribute('hidden', '');
+            document.querySelector('.actions .other')?.removeAttribute('hidden');
+            choice.removeAttribute('hidden');
+          }
+        }
+      </script>
+    </div>
+  </div>
+  <div class="scene-nav" role="group" aria-label={t.scenes}>
+    <button hidden type="button" aria-label={t.prev}><Icon name="left" /></button>
+    <div class="caption">
+      <span class="captions" aria-live="polite" aria-atomic="true">
+        {scenes.map((scene, i) => <span hidden={i !== 0}>{scene.caption[lang]}</span>)}
+      </span>
+      <span class="steps" aria-hidden="true">
+        {scenes.map((_, i) => <i class:list={{ active:i === 0 }}></i>)}
+      </span>
+    </div>
+    <button hidden type="button" aria-label={t.next}><Icon name="right" /></button>
+  </div>
+</div>
+<script>
+  const slides = document.querySelectorAll<HTMLElement>('.hero .slide');
+  const labels = document.querySelectorAll<HTMLElement>('.scene-nav .captions > span');
+  const steps = document.querySelectorAll('.scene-nav .steps i');
+  let active = 0;
+  document.querySelectorAll<HTMLButtonElement>('.scene-nav button').forEach((button, index) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      active = (active + (index ? 1 : -1) + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.hidden = labels[i].hidden = i !== active;
+        steps[i].classList.toggle('active', i === active);
+      });
+    });
+  });
+</script>
+<style>
+  .hero {
+    position:relative; isolation:isolate; display:grid; overflow:hidden; color:var(--cream);
+    min-height:clamp(670px, 86svh, 880px); background:#102c2a;
+    --display:min(7vw, 102px);
+  }
+  .vista, .slide, .wash { position:absolute; inset:0; }
+  .vista { left:16%; right:-5%; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .hero:has(.vista:focus-visible)::after {
+    content:''; position:absolute; inset:92px 5% 21% 56%; border:3px solid var(--gold); border-radius:12px;
+    box-shadow:0 0 0 3px var(--pine); pointer-events:none;
+  }
+  .slide :global(img) {
+    display:block; width:100%; height:100%; object-fit:cover; object-position:52% 12%;
+    filter:saturate(1.16);
+  }
+  .slide:nth-child(2) :global(img) { object-position:55% 60%; }
+  .slide:nth-child(3) :global(img) { object-position:60% 41%; }
+  .wash {
+    pointer-events:none;
+    background:
+      linear-gradient(180deg, #0b211ffa, #142720b5 9%, transparent 28%, transparent 65%, #0c2624cc 87%, #0c2927 100%),
+      linear-gradient(90deg, #112e29 16%, #11332cf2 28%, #152f29cf 39%, #153b292e 56%, transparent 67%),
+      radial-gradient(ellipse at 68% 42%, transparent 31%, #0b272885 87%);
+  }
+  .story { position:relative; align-self:center; padding:108px 0 84px; pointer-events:none; }
+  .copy { width:52%; text-align:center; pointer-events:auto; }
+  .teaser {
+    display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px;
+    margin-bottom:16px; font:700 1rem/1.35 Rubik,system-ui,sans-serif; color:var(--gold);
+    text-decoration:none; text-shadow:0 2px 3px #0e201f;
+  }
+  .teaser:hover { text-decoration:underline; }
+  h1 {
+    margin:0; color:#fff5da; font-size:var(--display); line-height:.97; font-weight:900;
+    letter-spacing:-.02em; transform:rotate(-3deg); text-shadow:0 .065em #50200f;
+    filter:drop-shadow(0 .058em #251b13) drop-shadow(0 .04em .04em #1723178c);
+  }
+  h1 span { display:block; -webkit-text-stroke:.088em #311d10; paint-order:stroke fill; }
+  .gold { display:flex; align-items:center; justify-content:center; gap:.13em; color:var(--gold); font-size:1.055em; }
+  .gold :global(svg) { width:.67em; height:auto; filter:drop-shadow(0 0 1px #351f0e); }
+  .gold :global(svg:last-child) { transform:scaleX(-1); }
+  .copy p {
+    font-size:clamp(1.125rem,1.55vw,1.4rem); line-height:1.42; font-weight:500;
+    max-width:22em; margin:clamp(26px,2.4vw,36px) auto 27px; text-wrap:balance;
+    text-shadow:0 2px 6px #0e201f;
+  }
+  .actions { display:flex; flex-direction:column; align-items:center; min-height:139px; }
+  .primary {
+    display:flex; align-items:center; justify-content:center; gap:15px; color:white; text-decoration:none;
+    background:linear-gradient(#d43f22, #b92b15); border:2px solid #ffce68; border-radius:17px;
+    box-shadow:inset 0 3px #f16a39, 0 0 0 3px #411d0f,0 6px 0 2px #682517,0 9px 0 2px #331e15,0 12px 24px #081f2299;
+    min-width:min(100%, 324px); max-width:100%; min-height:80px; padding:13px 25px;
+    font:700 clamp(1.05rem,1.5vw,1.35rem)/1.22 Rubik,system-ui,sans-serif;
+    text-shadow:0 1px 2px #842912;
+  }
+  .primary :global(svg) { flex-shrink:0; stroke-width:2.6; }
+  .primary small { display:block; font-size:.875rem; margin-top:5px; font-family:system-ui,sans-serif; font-weight:600; }
+  .primary:hover { background:#bc3016; }
+  .primary:active { transform:translateY(4px); }
+  .other { display:flex; gap:7px; align-items:center; min-height:44px; margin-top:14px; color:#fff6e2; font-weight:600; text-shadow:0 1px 3px #051e1b; }
+  .scene-nav {
+    position:absolute; left:53%; width:39%; bottom:10%; display:flex;
+    justify-content:center; align-items:center; gap:16px; pointer-events:none;
+  }
+  .caption {
+    min-height:44px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:white; text-shadow:0 1px 5px #071913; text-decoration:none;
+    font:700 clamp(.875rem,1.25vw,1.125rem)/1.2 Rubik,system-ui,sans-serif;
+  }
+  .steps { display:flex; gap:9px; margin-top:12px; }
+  .steps i { width:7px; height:7px; background:#fff7dc99; transform:rotate(45deg); }
+  .steps .active { background:var(--gold); outline:1px solid var(--gold); outline-offset:2px; }
+  button {
+    width:46px; height:46px; flex:none; border-radius:100%; border:1.5px solid #ffdd90;
+    background:#102e27ae; color:#fff6df; cursor:pointer; display:grid; place-items:center; pointer-events:auto;
+  }
+  button:hover { color:var(--pine); background:var(--gold); }
+  @media (min-width:1650px) {
+    .hero { min-height:clamp(820px,86svh,940px); }
+    .vista { left:calc(50% - 560px); width:1590px; }
+    .wash {
+      background:linear-gradient(#102c2afa,transparent 28%,transparent 66%,#102c2a),
+        linear-gradient(90deg,#102c2a calc(50% - 530px), #102c2ad9 calc(50% - 130px), transparent calc(50% + 235px), transparent calc(50% + 630px), #102c2a calc(50% + 1020px));
+    }
+    .scene-nav { left:calc(50% + 78px); width:620px; }
+  }
+  @media (min-width:761px) and (max-width:1050px) {
+    .hero { min-height:660px; }
+    .story { padding-top:120px; }
+    .scene-nav { width:43%; gap:10px; }
+    .copy p { max-width:18em; }
+    .wash { background:linear-gradient(#102c2aee,transparent 29%, transparent 63%, #0c2927 98%),linear-gradient(90deg,#102c2a 16%,#102c2ad6 40%,transparent 76%); }
+  }
+  @media (max-width:760px) {
+    .hero { --view:clamp(280px, 79vw, 460px); --display:min(13.2vw, 75px); min-height:0; }
+    .vista { top:38px; left:0; right:0; height:var(--view); }
+    .hero:has(.vista:focus-visible)::after { inset:78px 6px auto; height:calc(var(--view) - 100px); }
+    .slide :global(img) { object-position:64% 30%; }
+    .wash { bottom:auto; height:calc(var(--view) + 40px); background:linear-gradient(#102c2a 40px, #102c2aad 68px, transparent 112px, transparent 61%, #102c2a 98%),linear-gradient(90deg,#102c2a66,transparent 23%,transparent 76%, #102c2a55); }
+    .story { padding:calc(var(--view) - 13px) 0 52px; }
+    .copy { width:100%; }
+    .teaser { font-size:.875rem; margin-bottom:6px; }
+    .copy p { font-size:1.0625rem; margin:23px auto; }
+    .actions { min-height:124px; }
+    .primary { gap:10px; min-height:72px; min-width:min(306px, 100%); padding-inline:12px; }
+    .scene-nav { top:calc(var(--view) * .52); left:0; width:100%; padding:0 12px; bottom:auto; justify-content:space-between; }
+    .caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    button { width:44px; height:44px; background:#142c2170; }
+  }
+  @media (max-width:360px) {
+    .teaser { font-size:.8125rem; }
+    .primary { gap:8px; padding-inline:8px; font-size:1rem; }
+    .copy p { margin:19px auto; }
+  }
+</style>

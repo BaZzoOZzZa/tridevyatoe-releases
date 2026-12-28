@@ -1,112 +1,226 @@
 ---
-import { Image } from 'astro:assets';
+import Hero from './Hero.astro';
 import Downloads from './Downloads.astro';
 import News from './News.astro';
 import Gallery from './Gallery.astro';
-import { hero } from '../data/gallery';
-import { version } from '../data/downloads';
+import Story from './Story.astro';
+import Flourish from './Flourish.astro';
+import Icon from './Icon.astro';
+import { captureVersion } from '../data/gallery';
+import { preview, showStory } from '../data/downloads';
+import black from '../assets/fonts/Rubik-Black.woff2?url';
+import bold from '../assets/fonts/Rubik-Bold.woff2?url';
 
 interface Props { lang: 'ru' | 'en' }
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const en = base + 'en/';
 const t = lang === 'ru' ? {
-  title: 'Тридевятое царство',
-  tagline: 'Онлайн-игра по мотивам славянских сказок и былин.',
-  about: 'Об игре',
-  aboutText: 'Начните путь на острове Буян. Выберите профессию, проводите караван через Лукоморье или спуститесь в Янтарную шахту Медограда.',
-  guide: 'Справочник по игре',
-  download: 'Скачать',
-  screens: 'Скриншоты',
-  source: `Снято в Linux-клиенте ${version}. На первых пяти снимках интерфейс скрыт.`,
-  news: 'Новости и версии',
-  footer: 'Код игры закрыт. Здесь публикуются только сайт и клиентские сборки.',
+  title:'Тридевятое царство',
+  tagline:'Онлайн-игра по мотивам славянских сказок и былин',
+  world:'Мир Тридевятого', about:'Об игре',
+  aboutText:'Начните путь на острове Буян. Выберите профессию, проведите караван через Лукоморье или спуститесь в Янтарную шахту Медограда.',
+  guide:'Справочник', guideFull:'Справочник по игре',
+  download:'Скачать игру', screens:'Скриншоты',
+  source:`Снято в Linux-клиенте ${captureVersion}. В первых пяти кадрах интерфейс скрыт.`,
+  news:'Новости', history:'Новости и версии', menu:'Меню', skip:'К содержанию', up:'Наверх',
+  footer:'Код игры закрыт. Здесь публикуются только сайт и клиентские сборки.',
 } : {
-  title: 'Tridevyatoe Tsarstvo',
-  tagline: 'An online game inspired by Slavic fairy tales and epics.',
-  about: 'About the game',
-  aboutText: 'Start on the island of Buyan. Choose a profession, escort a caravan through Lukomorye or venture into the Amber Mine in Medograd.',
-  guide: 'Game guide (in Russian)',
-  download: 'Download',
-  screens: 'Screenshots',
-  source: `Captured on Linux in version ${version}. The first five shots show the game with the interface hidden.`,
-  news: 'News and versions',
-  footer: 'The game is closed source. Only the website and client builds are public.',
+  title:'Tridevyatoe Tsarstvo',
+  tagline:'An online game inspired by Slavic fairy tales and epics',
+  world:'Explore the realm', about:'About',
+  aboutText:'Start on the island of Buyan. Choose a profession, escort a caravan through Lukomorye or venture into the Amber Mine in Medograd.',
+  guide:'Game guide', guideFull:'Game guide (in Russian)',
+  download:'Download game', screens:'Screenshots',
+  source:`Captured on Linux in version ${captureVersion}. The interface is hidden in the first five shots.`,
+  news:'News', history:'News and versions', menu:'Menu', skip:'Skip to content', up:'Back to top',
+  footer:'The game is closed source. Only the website and client builds are public.',
 };
+const nav = [['#download', t.download], ['#about', t.about], ['#screens', t.screens], ['#news', t.news]];
+const helmet = base + 'brand/helmet.svg';
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102c2a" />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
     <title>{t.title}</title>
     <meta name="description" content={t.tagline} />
+    <link rel="icon" type="image/svg+xml" href={helmet} />
     <link rel="alternate" hreflang="ru" href={base} />
     <link rel="alternate" hreflang="en" href={en} />
+    <link rel="preload" href={black} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bold} as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
-  <body>
+  <body id="top">
+    <a class="skip" href="#main">{t.skip}</a>
     <header>
-      {lang === 'ru' ? <a href={en} lang="en" hreflang="en">English</a> : <a href={base} lang="ru" hreflang="ru">Русский</a>}
-      <h1>{t.title}</h1>
-    </header>
-    <main>
-      <section class="intro" aria-label={t.about}>
-        <p class="tagline">{t.tagline}</p>
-        <p class="about">{t.aboutText}</p>
-        <div class="actions">
-          <a class="download" href="#download">{t.download} {version}</a>
-          <a href={base + 'info/'} hreflang="ru">{t.guide}</a>
+      <div class="wrap bar">
+        <a class="logo" href="#top">
+          <img width="48" height="48" src={helmet} alt="" />
+          <span>{t.title.split(' ')[0]} <b>{t.title.split(' ')[1]}</b></span>
+        </a>
+        <nav aria-label={t.menu}>
+          <button hidden type="button" class="toggle" aria-expanded="false" aria-controls="links" aria-label={t.menu}>
+            <Icon name="menu" size={26} /><Icon name="close" size={26} />
+          </button>
+          <div id="links">
+            {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+            <a href={base + 'info/'} hreflang="ru" aria-label={t.guideFull}><Icon name="book" size={20} />{t.guide}</a>
+          </div>
+          <noscript><a class="no-script" href="#download" aria-label={t.download}><Icon name="download" /></a></noscript>
+        </nav>
+        <div class="locale">
+          <Icon name="globe" size={18} />
+          {lang === 'ru' ? <><b>RU</b><a href={en} aria-label="English" lang="en" hreflang="en">EN</a></>
+            : <><a href={base} aria-label="Русский" lang="ru" hreflang="ru">RU</a><b>EN</b></>}
         </div>
-        <figure>
-          <a class="scene" href="#screens">
-            <Image src={hero.src} alt={hero.alt[lang]} format="webp" quality={88} width={1120}
-              widths={[480, 800, 1120, 1440]} sizes="(max-width: 760px) calc(100vw - 44px), 510px"
-              loading="eager" fetchpriority="high" />
-            <span>{t.screens} ↓</span>
-          </a>
-          <figcaption>{hero.caption[lang]}</figcaption>
-        </figure>
-      </section>
-      <section id="download">
-        <h2>{t.download}</h2>
+      </div>
+    </header>
+    <main id="main">
+      <Hero lang={lang} title={t.title} tagline={t.tagline} />
+      {showStory && <Story lang={lang} />}
+      <section id="download" class="wrap section" aria-labelledby="download-title">
+        <h2 id="download-title"><Flourish />{t.download}<Flourish /></h2>
         <Downloads lang={lang} />
       </section>
-      <section id="screens">
-        <h2>{t.screens}</h2>
-        <p>{t.source}</p>
-        <Gallery lang={lang} title={t.screens} />
+      <section id="about" aria-labelledby="world-title">
+        <div class="wrap section">
+          <h2 id="world-title"><Flourish />{t.world}<Flourish /></h2>
+          <p class="about">{t.aboutText}</p>
+          <a class="guide" href={base + 'info/'} hreflang="ru"><Icon name="book" />{t.guideFull}</a>
+          <h3 id="screens">{t.screens}</h3>
+          <Gallery lang={lang} title={t.screens} />
+          <p class="source">{t.source}</p>
+        </div>
       </section>
-      <section id="news"><h2>{t.news}</h2><News lang={lang} /></section>
+      <section id="news" class="wrap section" aria-labelledby="news-title">
+        <h2 id="news-title"><Flourish />{t.history}<Flourish /></h2>
+        <News lang={lang} />
+      </section>
     </main>
-    <footer><p>{t.footer}</p></footer>
+    <footer>
+      <div class="wrap">
+        <img width="42" height="42" src={helmet} alt="" loading="lazy" />
+        <p>{t.footer}</p>
+        <a href="#top">{t.up}<Icon name="up" size={19} /></a>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+      toggle.hidden = false;
+      const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+      const close = () => toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!expanded())));
+      document.addEventListener('click', event => { if (!toggle.contains(event.target as Node)) close(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && expanded()) { close(); toggle.focus(); }
+      });
+      const nav = document.querySelector('nav')!;
+      nav.addEventListener('focusout', event => {
+        if (!nav.contains(event.relatedTarget as Node)) close();
+      });
+    </script>
   </body>
 </html>
-
+<style is:global>
+  @font-face { font-family:Rubik; font-weight:900; src:url('../assets/fonts/Rubik-Black.woff2') format('woff2'); font-display:swap; }
+  @font-face { font-family:Rubik; font-weight:700; src:url('../assets/fonts/Rubik-Bold.woff2') format('woff2'); font-display:swap; }
+  :root {
+    --paper:#fff4db; --cream:#fffae9; --ink:#382516; --muted:#735638; --line:#d5b684;
+    --pine:#102c2a; --red:#9f321b; --gold:#ffc544;
+  }
+  *, *::before, *::after { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.55 system-ui, sans-serif; }
+  h1, h2, h3 { font-family:Rubik,system-ui,sans-serif; text-wrap:balance; }
+  a { color:var(--red); text-underline-offset:.2em; }
+  a:hover { text-decoration-thickness:2px; }
+  svg { flex:none; }
+  :focus-visible { outline:3px solid #0968af; outline-offset:4px; box-shadow:0 0 0 5px white; }
+  :is(header, footer, .hero, #about) :focus-visible { outline-color:var(--gold); box-shadow:0 0 0 5px #241e19; }
+  .wrap { margin:auto; width:min(90%,1320px); }
+  .section { padding:clamp(52px,6vw,92px) 0; }
+  h2 {
+    display:flex; align-items:center; justify-content:center; gap:.42em;
+    font-size:clamp(1.7rem,3.55vw,3.2rem); font-weight:900; line-height:1.08; letter-spacing:-.01em;
+    margin:0; text-align:center;
+  }
+  h2 svg { width:1.35em; height:auto; color:#b66823; }
+  h2 svg:last-child { transform:scaleX(-1); }
+  details summary { cursor:pointer; }
+  @media (max-width:575px) {
+    h2 { gap:.28em; }
+    h2 svg { width:.85em; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html { scroll-behavior:smooth; }
+    button, a { transition:background-color .15s, color .15s, transform .15s; }
+  }
+</style>
 <style>
-  :root { --bg:#fbf6ea; --ink:#3b2516; --accent:#c8502f; --muted:#7a5a40; }
-  body { margin:0; font-family:system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
-  header, section, footer { max-width:880px; margin:auto; padding:24px 20px; }
-  header { display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:baseline; gap:12px; }
-  h1 { font-size:clamp(1.65rem, 5vw, 2.4rem); line-height:1.15; margin:0; color:var(--accent); }
-  h2 { margin:0 0 12px; }
-  :global(a) { color:#983919; text-underline-offset:.18em; }
-  .intro { padding-block:0; display:grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap:14px 24px; }
-  .intro p, figure { margin:0; }
-  .tagline { font-size:1.15rem; color:var(--muted); align-self:end; }
-  .about { align-self:center; }
-  .actions { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; align-self:start; }
-  .download { background:#b44527; color:#fff; font-weight:700; padding:10px 16px; border-radius:10px; text-decoration:none; }
-  figure { grid-column:2; grid-row:1 / 4; align-self:center; }
-  figcaption { margin-top:4px; color:var(--muted); font-size:.9rem; }
-  .scene { display:block; position:relative; border:2px solid var(--ink); border-radius:10px; overflow:hidden; }
-  .scene :global(img) { display:block; width:100%; height:auto; }
-  .scene span { position:absolute; bottom:0; right:0; padding:5px 12px; background:#27190ee6; color:white; border-top-left-radius:8px; }
-  #download { padding-bottom:0; }
-  footer { color:var(--muted); font-size:.95rem; }
-  @media (max-width:760px) {
-    header, section { padding-block:16px; }
-    .intro { grid-template-columns:minmax(0,1fr); gap:12px; }
-    figure { grid-column:1; grid-row:3; }
-    .about { grid-row:4; }
+  .skip { position:absolute; z-index:5; left:12px; top:-100px; background:white; padding:10px; }
+  .skip:focus { top:14px; }
+  header, footer, #about { color:var(--cream); }
+  header { position:absolute; inset:0 0 auto; z-index:2; font:700 1rem/1.2 Rubik,system-ui,sans-serif; }
+  .bar, #links, .logo, .locale, header a, footer .wrap, footer a, .guide { display:flex; align-items:center; }
+  .bar {
+    justify-content:space-between; height:88px;
+    background:linear-gradient(90deg, transparent, #ffedb869 10%, #ffedb869 90%, transparent) bottom / 100% 1px no-repeat;
+  }
+  header a, footer a { min-height:44px; gap:9px; color:inherit; text-decoration:none; text-shadow:0 1px 5px #102118; }
+  #links { gap:clamp(18px, 2.6vw, 44px); }
+  #links :global(svg), .locale :global(svg) { color:var(--gold); }
+  header a:hover, footer a:hover, .logo b, .guide, .locale b { color:var(--gold); }
+  .logo { font:900 1.25rem/.97 Rubik,system-ui,sans-serif; }
+  .logo b { display:block; font-weight:900; }
+  .locale { gap:9px; font-size:.9375rem; }
+  .locale b, .locale a { padding-inline:4px; }
+  .locale b { position:relative; }
+  .locale b::after { content:''; position:absolute; bottom:-6px; left:4px; right:4px; height:2px; background:currentColor; }
+  .toggle, .no-script { display:none; }
+  #download { padding-top:clamp(32px,3.1vw,56px); }
+  #about {
+    text-align:center; background:radial-gradient(ellipse at top, #214b3c, var(--pine) 74%);
+    border-block:4px solid #c1863e;
+  }
+  #about h2 :global(svg) { color:var(--gold); }
+  .about { margin:20px auto 10px; max-width:660px; font-size:1.125rem; text-wrap:balance; }
+  .guide { gap:.6em; width:fit-content; min-height:44px; margin:auto; font:700 1.0625rem Rubik,system-ui,sans-serif; }
+  #screens { margin:36px 0 22px; font-size:1.55rem; scroll-margin-top:16px; }
+  .source { color:#d5dece; font-size:.9375rem; margin:28px 0 0; }
+  footer { background:var(--pine); }
+  footer .wrap { gap:14px; padding:24px 0; }
+  footer p { font-size:.9375rem; margin:0; }
+  footer a { margin-left:auto; color:var(--gold); font-weight:700; flex:none; }
+  @media (max-width:1020px) {
+    header { font-size:.9375rem; }
+    #links { gap:16px; }
+    .logo { font-size:1.05rem; }
+    .logo img { width:42px; height:42px; }
+  }
+  @media (max-width:910px) {
+    .bar { height:74px; }
+    nav { order:1; }
+    .locale { margin-left:auto; margin-right:12px; }
+    .toggle, .no-script { display:grid; place-items:center; width:44px; height:44px; color:inherit; background:none; border:none; cursor:pointer; }
+    .toggle[aria-expanded=false] :global(svg:last-child), .toggle[aria-expanded=true] :global(svg:first-child),
+    .toggle[aria-expanded=false] + #links { display:none; }
+    #links {
+      position:absolute; top:100%; right:5%; flex-direction:column; align-items:stretch; gap:2px;
+      max-height:calc(100dvh - 84px); overflow-y:auto;
+      background:var(--pine); border:1px solid #d5b684; border-radius:14px; padding:12px 24px; box-shadow:0 8px 24px #0e201f66;
+    }
+  }
+  @media (max-width:575px) {
+    .logo { font-size:.95rem; gap:6px; }
+    .logo img { width:36px; height:36px; }
+    .locale { gap:5px; font-size:.875rem; margin-right:2px; }
+    .locale :global(svg), footer img { display:none; }
+    footer .wrap { flex-wrap:wrap; }
+    footer a { margin:0; }
+    .about { font-size:1rem; }
   }
 </style>

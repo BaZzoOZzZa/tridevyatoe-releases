@@ -1,18 +1,54 @@
 ---
-import { news } from '../data/news';
-const { lang = 'ru' } = Astro.props;
+import { news, type Item } from '../data/news';
+import { story } from '../data/story';
+import { showStory } from '../data/downloads';
+import Icon from './Icon.astro';
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const updates: Array<Item | typeof story> = showStory ? [story, ...news] : news;
+const date = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', {
+  day:'numeric', month:'long', year:'numeric', timeZone:'UTC',
+});
 ---
 <ul class="news">
-  {news.map((n) => (
+  {updates.map((n, i) => (
     <li>
-      <time datetime={n.date}>{n.date}</time> · <strong>{n.version}</strong>
-      <h3>{n.title[lang]}</h3>
-      <p>{n.text[lang]}</p>
+      <details open={i === 0}>
+        <summary>
+          <span class="meta">
+            <strong>{n.version}</strong>
+            {n.date ? <time datetime={n.date}>{date.format(new Date(n.date))}</time> : (lang === 'ru' ? 'Анонс' : 'Preview')}
+          </span>
+          <span class="title">{n.title[lang]}</span>
+          <Icon name="down" />
+        </summary>
+        <div class="copy">
+          <p>{n.text[lang]}</p>
+          {'changes' in n && <ul>{n.changes[lang].map(change => <li>{change}</li>)}</ul>}
+        </div>
+      </details>
     </li>
   ))}
 </ul>
 <style>
-  .news { list-style: none; padding: 0; display: grid; gap: 14px; }
-  .news time { color: #7a5a40; font-size: .9rem; }
-  .news h3 { margin: 4px 0; font-size: 1.1rem; }
+  .news { list-style:none; padding:0; max-width:1000px; margin:36px auto 0; border-top:1px solid var(--line); }
+  .news > li { border-bottom:1px solid var(--line); }
+  summary { display:grid; grid-template-columns:190px 1fr auto; gap:20px; align-items:center; padding:22px 0; }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover, details[open] .title { color:var(--red); }
+  .meta { color:var(--muted); font-size:.9375rem; }
+  .meta strong { display:block; color:var(--red); font:700 1.05rem Rubik,system-ui,sans-serif; }
+  .title { font:700 clamp(1.125rem,1.6vw,1.4rem)/1.25 Rubik,system-ui,sans-serif; }
+  details[open] :global(svg) { transform:rotate(180deg); }
+  .copy { margin:-6px 40px 24px 210px; line-height:1.7; }
+  p { margin:0; }
+  .copy ul { margin:12px 0 0; padding-left:1.3em; }
+  .copy li { margin-top:8px; }
+  .copy li::marker { color:var(--red); }
+  @media (max-width:760px) {
+    summary { grid-template-columns:1fr auto; gap:10px; }
+    .meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; grid-column:1/-1; }
+    .meta time { font-size:.875rem; }
+    .copy { margin:0 0 24px; }
+  }
 </style>

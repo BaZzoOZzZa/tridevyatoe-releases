@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>linux</title><g stroke="#3B2416" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="7" width="242" height="242" rx="54" fill="#EB4A30" stroke-width="12"/><path d="M65 174 Q65 108 108 80 L128 35 L148 80 Q191 108 191 174Z" fill="#FFC23D"/>
+    <path d="M128 70 L148 90 Q185 120 185 174 H128Z" fill="#EBA12B" stroke="none"/>
+    <path d="M128 65 V175 M64 176 H192 L187 204 H69Z" fill="#FFF6E0"/>
+    <path d="M87 120 Q96 103 108 100" fill="none" stroke="#FFF6E0" stroke-width="9"/>
+    <path d="M119 171 H137 V215 L128 226 L119 215Z" fill="#FFC23D"/></g></svg>

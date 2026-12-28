@@ -1,76 +1,99 @@
 ---
 import { Image } from 'astro:assets';
 import { gallery } from '../data/gallery';
+import Icon from './Icon.astro';
 interface Props { lang: 'ru' | 'en'; title: string }
 const { lang, title } = Astro.props;
 const t = lang === 'en'
   ? { prev: 'Previous', next: 'Next', close: 'Close', open: 'Open' }
   : { prev: 'Назад', next: 'Вперёд', close: 'Закрыть', open: 'Открыть' };
 ---
-<div class="gallery" data-lang={lang}>
+<div class="gallery">
   {gallery.map((s) => (
     <figure>
-      <button type="button" class="thumb" aria-haspopup="dialog" data-full={s.src.src}
-        aria-label={`${t.open}: ${s.alt[lang]}`}>
-        <Image src={s.src} alt={s.alt[lang]} format="webp" quality={82} width={640}
+      <a class="thumb" aria-haspopup="dialog" href={s.src.src} aria-label={`${t.open} · ${s.alt[lang]}`}>
+        <Image src={s.src} alt={s.alt[lang]} format="webp" quality={85} width={640}
           widths={[320, 480, 640, 960]} loading="lazy"
-          sizes="(max-width:497px) calc(100vw - 44px), (max-width:735px) calc(50vw - 33px), (max-width:919px) calc(33vw - 29px), 277px" />
-      </button>
+          sizes="(max-width:575px) 90vw, (max-width:910px) 44vw, (max-width:1467px) 29vw, 424px" />
+        <span><Icon name="expand" size={18} /></span>
+      </a>
       <figcaption>{s.caption[lang]}</figcaption>
     </figure>
   ))}
   <dialog class="viewer" aria-label={title}>
-    <button type="button" class="close" aria-label={t.close}>×</button>
+    <button type="button" class="close" aria-label={t.close}><Icon name="close" /></button>
     <div class="stage">
-      <button type="button" class="prev" aria-label={t.prev}>‹</button>
+      <button type="button" class="prev" aria-label={t.prev}><Icon name="left" /></button>
       <img alt="" />
-      <button type="button" class="next" aria-label={t.next}>›</button>
+      <button type="button" class="next" aria-label={t.next}><Icon name="right" /></button>
     </div>
     <p class="cap" aria-live="polite"></p>
   </dialog>
 </div>
-<script is:inline>
-  {
-    const root = document.currentScript.previousElementSibling;
-    const items = root.querySelectorAll('.thumb');
-    const dlg = root.querySelector('dialog.viewer');
-    const img = dlg.querySelector('img');
-    const cap = dlg.querySelector('.cap');
-    let idx = 0;
-    const show = (n) => {
-      idx = (n + items.length) % items.length;
-      const thumb = items[idx];
-      img.src = thumb.dataset.full;
-      img.alt = thumb.querySelector('img').alt;
-      cap.textContent = thumb.closest('figure').querySelector('figcaption').textContent;
-    };
-    items.forEach((b, i) =>
-      b.addEventListener('click', () => { show(i); dlg.showModal(); })
-    );
-    dlg.querySelector('.close').addEventListener('click', () => dlg.close());
-    dlg.querySelector('.prev').addEventListener('click', () => show(idx - 1));
-    dlg.querySelector('.next').addEventListener('click', () => show(idx + 1));
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') show(idx - 1);
-      if (e.key === 'ArrowRight') show(idx + 1);
-    });
-  }
+<script>
+  const items = document.querySelectorAll<HTMLAnchorElement>('.gallery .thumb');
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.viewer')!;
+  const img = dlg.querySelector('img')!;
+  const cap = dlg.querySelector('.cap')!;
+  let idx = 0;
+  const show = (n: number) => {
+    idx = (n + items.length) % items.length;
+    const thumb = items[idx];
+    img.src = thumb.href;
+    img.alt = thumb.querySelector('img')!.alt;
+    cap.textContent = thumb.nextElementSibling!.textContent;
+  };
+  items.forEach((b, i) => b.addEventListener('click', event => {
+    if (!dlg.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(i);
+    dlg.showModal();
+  }));
+  dlg.querySelector('.close')!.addEventListener('click', () => dlg.close());
+  dlg.querySelector('.prev')!.addEventListener('click', () => show(idx - 1));
+  dlg.querySelector('.next')!.addEventListener('click', () => show(idx + 1));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
 </script>
 <style>
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-  figure { margin: 0; }
-  .thumb { all: unset; cursor: zoom-in; display: block; border-radius: 10px; overflow: hidden; border: 2px solid #3b2516; }
-  .thumb:focus-visible { outline: 3px solid #983919; outline-offset: 3px; }
-  .thumb :global(img) { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 8px; font-size: .95rem; color: #5a3d28; line-height: 1.4; }
-  dialog.viewer { border: 0; padding: 0; background: #1d130c; color: #fff; max-width: 96vw; max-height: 96vh; }
-  dialog.viewer::backdrop { background: rgba(0,0,0,.8); }
-  dialog.viewer img { display: block; max-width: 92vw; max-height: 80vh; margin: 0 auto; }
-  dialog.viewer .cap { margin: 0; padding: 12px 16px; font-size: .95rem; line-height: 1.4; max-width: 92vw; }
-  dialog.viewer .stage { position: relative; }
-  dialog.viewer button { position: absolute; background: rgba(29,19,12,.78); color: #fff; border: 0; border-radius: 8px; font-size: 1.6rem; width: 44px; height: 44px; cursor: pointer; }
-  dialog.viewer .close { top: 8px; right: 8px; z-index: 1; }
-  dialog.viewer .prev { left: 8px; top: 50%; transform: translateY(-50%); }
-  dialog.viewer .next { right: 8px; top: 50%; transform: translateY(-50%); }
+  .gallery { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:30px 24px; }
+  figure { margin:0; }
+  .thumb {
+    display:block; position:relative; cursor:zoom-in; overflow:hidden; border:2px solid #e8ba72;
+    border-radius:14px; box-shadow:0 6px 0 #0b241e; background:#1e402e;
+  }
+  .thumb :global(img) { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+  .thumb span { position:absolute; bottom:10px; right:10px; padding:8px; background:#142c21c9; color:white; border-radius:50%; display:grid; }
+  .thumb:hover span { background:var(--red); }
+  figcaption { margin-top:16px; font:700 1.0625rem/1.35 Rubik,system-ui,sans-serif; }
+  dialog.viewer { border:0; padding:0; background:#0b241e; color:white; max-width:96vw; max-height:96dvh; border-radius:10px; }
+  dialog.viewer::backdrop { background:#061913e8; }
+  .viewer img { display:block; max-width:96vw; max-height:76dvh; margin:auto; }
+  .cap { margin:0; padding:12px 16px; font-size:.95rem; line-height:1.4; max-width:96vw; }
+  .stage { position:relative; }
+  .viewer button {
+    position:absolute; display:grid; place-items:center; background:#0b241ecf; color:white; border:1px solid var(--gold);
+    border-radius:50%; width:44px; height:44px; cursor:pointer;
+  }
+  .viewer button:hover { color:var(--pine); background:var(--gold); }
+  .close { top:8px; right:8px; z-index:1; }
+  .prev, .next { top:50%; transform:translateY(-50%); }
+  .prev { left:8px; }
+  .next { right:8px; }
+  @media (max-width:910px) { .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 16px; } }
+  @media (max-width:575px) { .gallery { grid-template-columns:1fr; } }
+  @media (max-width:575px), (max-height:380px) {
+    dialog.viewer { padding-top:58px; }
+    .viewer img { max-height:calc(94dvh - 130px); }
+    .viewer .stage { position:static; }
+    .prev, .next { top:8px; transform:none; }
+    .next { left:64px; right:auto; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .thumb :global(img) { transition:transform .35s ease; }
+    .thumb:hover :global(img) { transform:scale(1.055); }
+  }
 </style>
