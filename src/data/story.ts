@@ -16,13 +16,13 @@ export const story = {
   changes: {
     ru: [
       'Подсказка над жителем покажет, можно ли взять или сдать поручение.',
-      'В журнале можно перечитать события одной истории. Кнопка «Путь» у закреплённого поручения покажет дорогу к известной цели.',
+      'В журнале появилась «Цепочка» с событиями истории. Как и прежде, у закреплённого поручения можно нажать «Путь». Кнопка доступна, когда маршрут готов.',
       'У десяти видов животных Буяна, включая гусей, кошек и рыб, поправили направление движения.',
       'На ПК в настройках игры можно сменить режим экрана и разрешение. На подтверждение есть 15 секунд.',
     ],
     en: [
       'Open the hint above a villager to see whether you can take on a quest or turn one in.',
-      'Catch up on the story in your journal. When a destination is known, you can get directions right from the quest tracker.',
+      'Revisit earlier events in the new story view in your journal. As before, you can get directions from the quest tracker when a route is ready.',
       'Ten kinds of animals on Buyan now face the right way as they move, including geese, cats and fish.',
       'On PC, try a new display mode or resolution in the game settings. You have 15 seconds to confirm the change.',
     ],

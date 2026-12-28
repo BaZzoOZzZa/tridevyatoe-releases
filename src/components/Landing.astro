@@ -15,6 +15,7 @@ interface Props { lang: 'ru' | 'en' }
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const en = base + 'en/';
+const guide = base + (lang === 'en' ? 'info/?from=en' : 'info/');
 const t = lang === 'ru' ? {
   title:'Тридевятое царство',
   tagline:'Онлайн-игра по мотивам славянских сказок и былин',
@@ -30,7 +31,7 @@ const t = lang === 'ru' ? {
   tagline:'An online game inspired by Slavic fairy tales and epics',
   world:'Explore the realm', about:'About',
   aboutText:'Start on the island of Buyan. Choose a profession, escort a caravan through Lukomorye or venture into the Amber Mine in Medograd.',
-  guide:'Game guide', guideFull:'Game guide (in Russian)',
+  guide:'Game guide (RU)', guideFull:'Game guide (in Russian)',
   download:'Download game', screens:'Screenshots',
   source:`Captured on Linux in version ${captureVersion}. The interface is hidden in the first five shots.`,
   news:'News', history:'News and versions', menu:'Menu', skip:'Skip to content', up:'Back to top',
@@ -68,7 +69,7 @@ const helmet = base + 'brand/helmet.svg';
           </button>
           <div id="links">
             {nav.map(([href, label]) => <a href={href}>{label}</a>)}
-            <a href={base + 'info/'} hreflang="ru" aria-label={t.guideFull}><Icon name="book" size={20} />{t.guide}</a>
+            <a href={guide} hreflang="ru"><Icon name="book" size={20} />{t.guide}</a>
           </div>
           <noscript><a class="no-script" href="#download" aria-label={t.download}><Icon name="download" /></a></noscript>
         </nav>
@@ -90,7 +91,7 @@ const helmet = base + 'brand/helmet.svg';
         <div class="wrap section">
           <h2 id="world-title"><Flourish />{t.world}<Flourish /></h2>
           <p class="about">{t.aboutText}</p>
-          <a class="guide" href={base + 'info/'} hreflang="ru"><Icon name="book" />{t.guideFull}</a>
+          <a class="guide" href={guide} hreflang="ru"><Icon name="book" />{t.guideFull}</a>
           <h3 id="screens">{t.screens}</h3>
           <Gallery lang={lang} title={t.screens} />
           <p class="source">{t.source}</p>

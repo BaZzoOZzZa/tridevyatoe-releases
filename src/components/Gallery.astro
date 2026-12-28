@@ -35,7 +35,9 @@ const t = lang === 'en'
   const dlg = document.querySelector<HTMLDialogElement>('dialog.viewer')!;
   const img = dlg.querySelector('img')!;
   const cap = dlg.querySelector('.cap')!;
+  const root = document.documentElement;
   let idx = 0;
+  let origin: { link: HTMLAnchorElement; x: number; y: number } | undefined;
   const show = (n: number) => {
     idx = (n + items.length) % items.length;
     const thumb = items[idx];
@@ -46,16 +48,49 @@ const t = lang === 'en'
   items.forEach((b, i) => b.addEventListener('click', event => {
     if (!dlg.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    origin = { link: b, x: window.scrollX, y: window.scrollY };
     show(i);
     dlg.showModal();
+    // Keep both the content width and viewport units unchanged when the scrollbar disappears.
+    root.style.setProperty('--gallery-gutter', `${window.innerWidth - root.clientWidth}px`);
+    root.classList.add('gallery-open');
   }));
-  dlg.querySelector('.close')!.addEventListener('click', () => dlg.close());
+  const restorePage = () => {
+    if (dlg.open || !origin) return;
+    root.classList.remove('gallery-open');
+    root.style.removeProperty('--gallery-gutter');
+    origin.link.focus({ preventScroll: true });
+    window.scrollTo({ left: origin.x, top: origin.y, behavior: 'instant' });
+    origin = undefined;
+  };
+  // The native close event is queued and can steal focus from the next thumbnail.
+  const closeViewer = () => {
+    dlg.close();
+    restorePage();
+  };
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeViewer(); });
+  dlg.addEventListener('close', restorePage);
+  dlg.querySelector('.close')!.addEventListener('click', closeViewer);
   dlg.querySelector('.prev')!.addEventListener('click', () => show(idx - 1));
   dlg.querySelector('.next')!.addEventListener('click', () => show(idx + 1));
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
   dlg.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') show(idx - 1);
-    if (e.key === 'ArrowRight') show(idx + 1);
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    show(idx + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+  let swipe: PointerEvent | undefined;
+  img.addEventListener('pointerdown', e => {
+    swipe = e.pointerType === 'touch' && e.isPrimary ? e : undefined;
+  });
+  img.addEventListener('pointercancel', () => { swipe = undefined; });
+  img.addEventListener('pointerup', e => {
+    const start = swipe;
+    swipe = undefined;
+    if (!start || start.pointerId !== e.pointerId || (window.visualViewport?.scale ?? 1) > 1) return;
+    const dx = e.clientX - start.clientX;
+    const dy = e.clientY - start.clientY;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
   });
 </script>
 <style>
@@ -69,9 +104,10 @@ const t = lang === 'en'
   .thumb span { position:absolute; bottom:10px; right:10px; padding:8px; background:#142c21c9; color:white; border-radius:50%; display:grid; }
   .thumb:hover span { background:var(--red); }
   figcaption { margin-top:16px; font:700 1.0625rem/1.35 Rubik,system-ui,sans-serif; }
-  dialog.viewer { border:0; padding:0; background:#0b241e; color:white; max-width:96vw; max-height:96dvh; border-radius:10px; }
-  dialog.viewer::backdrop { background:#061913e8; }
-  .viewer img { display:block; max-width:96vw; max-height:76dvh; margin:auto; }
+  :global(html.gallery-open) { overflow:hidden; overscroll-behavior:none; padding-inline-end:var(--gallery-gutter); }
+  dialog.viewer { border:0; padding:0; background:#0b241e; color:white; max-width:96vw; max-height:96dvh; border-radius:10px; overscroll-behavior:contain; }
+  dialog.viewer::backdrop { background:#061913e8; touch-action:pinch-zoom; }
+  .viewer img { display:block; max-width:96vw; max-height:76dvh; margin:auto; touch-action:pan-y pinch-zoom; }
   .cap { margin:0; padding:12px 16px; font-size:.95rem; line-height:1.4; max-width:96vw; }
   .stage { position:relative; }
   .viewer button {
