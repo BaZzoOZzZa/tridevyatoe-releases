@@ -1,5 +1,5 @@
 ---
-import { archives, clients, launchers, planned, preview, release, size, version } from '../data/downloads';
+import { archives, files, planned, preview, release, size, version } from '../data/downloads';
 import { featureVersion } from '../data/packages.mjs';
 import Icon from './Icon.astro';
 
@@ -7,7 +7,8 @@ interface Props { lang: 'ru' | 'en' }
 const { lang } = Astro.props;
 const t = lang === 'ru' ? {
   channel: 'Стабильный выпуск', news: 'Что нового',
-  server: `Для основного сервера обновите игру до ${version}.`,
+  available: `Игру можно обновить до версии ${version}.`,
+  launcherFile: 'Лаунчер',
   note: 'При первом запуске дождитесь загрузки моделей.',
   download: 'Скачать', direct: 'Прямая загрузка', launcher: 'Лаунчер для ПК',
   planned: `Планируется для ${featureVersion}. Файлы пока недоступны.`,
@@ -19,8 +20,9 @@ const t = lang === 'ru' ? {
   sums:'Контрольные суммы SHA-256', release:'Страница выпуска', archive:'Архив', outdated:'Для входа нужна актуальная версия.',
 } : {
   channel: 'Stable release', news: 'What’s new',
-  server: `Update to ${version} to play on the main server.`,
-  note: 'Wait for the models to download the first time you start the game.',
+  available: `You can update the game to version ${version}.`,
+  launcherFile: 'Launcher',
+  note: 'When you first start the game, wait for the models to finish loading.',
   download: 'Download', direct: 'Direct downloads', launcher: 'PC launcher',
   planned: `Planned for ${featureVersion}. These files are not yet available.`,
   install: 'On first launch, select “Скачать и играть” (Download and play).',
@@ -30,8 +32,8 @@ const t = lang === 'ru' ? {
   existing: `Release ${version} does not include a launcher. For a first installation, download the game directly. If you already have the launcher, select “Проверить обновления” (Check for updates). When ${version} appears, select “Обновить” (Update), then “Играть” (Play).`,
   sums:'SHA-256 checksums', release:'Release page', archive:'Archive', outdated:'You need the current version to sign in.',
 };
-const files = [...launchers, ...clients];
-const desktop: Array<typeof planned[number] | typeof launchers[number]> = preview ? planned : launchers;
+const hasLauncher = files.some(f => f.launcher);
+const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linux' ? 'Linux x86_64' : f.platform;
 ---
 <div class="downloads">
   <p class="meta">
@@ -39,20 +41,14 @@ const desktop: Array<typeof planned[number] | typeof launchers[number]> = previe
     {preview ? <a href="#direct">{t.direct}</a> : <a href="#news">{t.news}</a>}
     <a href={release.page}>{t.release}</a>
   </p>
-  {desktop.length > 0 && (
+  {preview && (
     <section class="launcher">
       <h3><img src={import.meta.env.BASE_URL + 'brand/launcher.svg'} width="42" height="42" alt="" />{t.launcher}</h3>
-      {preview && <p class="planned">{t.planned}</p>}
+      <p class="planned">{t.planned}</p>
       <ul class="dl">
-        {desktop.map(f => (
+        {planned.map(f => (
           <li>
-            {'bytes' in f ?
-              <a class="btn" href={release.assets + f.name} aria-label={`${t.download} · ${t.launcher} · ${f.platform} · ${size(f.bytes,lang)}`}>
-                <Icon name="download" />
-                <span>{f.platform === 'Linux' ? 'Linux x86_64' : f.platform}<small>{size(f.bytes, lang)}</small></span>
-              </a> :
-              <><strong>{f.platform === 'Linux' ? 'Linux x86_64' : f.platform}</strong><code>{f.name}</code></>
-            }
+            <strong>{f.platform === 'Linux' ? 'Linux x86_64' : f.platform}</strong><code>{f.name}</code>
             <p>{f.howto[lang]}</p>
           </li>
         ))}
@@ -60,25 +56,32 @@ const desktop: Array<typeof planned[number] | typeof launchers[number]> = previe
       <p>{t.install} {t.desktop}</p>
     </section>
   )}
-  {desktop.length > 0 && <h3 id="direct">{t.direct} · {version}</h3>}
+  {(preview || hasLauncher) && <h3 id="direct">{t.direct} · {version}</h3>}
   <ul class="dl clients" aria-label={t.direct}>
-    {clients.map(f => (
+    {files.map(f => (
       <li>
-        <a class="btn" href={release.assets + f.name} aria-label={`${t.download} · ${f.platform} · ${size(f.bytes,lang)}`}>
+        <a class="btn" href={release.assets + f.name}
+          aria-label={`${t.download} · ${platform(f)} · ${f.launcher ? t.launcherFile + ' · ' : ''}${size(f.bytes,lang)}`}>
           <Icon name={f.platform === 'Windows x64' ? 'Windows' : f.platform === 'Linux' ? 'Linux' : 'Android'} size={28} />
-          <span>{f.platform}<small>{size(f.bytes, lang)}</small></span>
+          <span>{platform(f)}<small>{f.launcher && t.launcherFile + ' · '}{size(f.bytes, lang)}</small></span>
           <Icon name="download" />
         </a>
         <p>{f.howto[lang]}</p>
       </li>
     ))}
   </ul>
-  <p class="note">{version === featureVersion && <strong>{t.server} </strong>}{t.note}</p>
+  {hasLauncher && (
+    <section class="launcher">
+      <h3><img src={import.meta.env.BASE_URL + 'brand/launcher.svg'} width="42" height="42" alt="" />{t.launcher}</h3>
+      <p>{t.install} {t.desktop}</p>
+    </section>
+  )}
+  <p class="note">{hasLauncher && <strong>{t.available} </strong>}{t.note}</p>
   <div class="support">
     <details>
       <summary>{t.update}<Icon name="down" size={18} /></summary>
       <p>{t.android}</p>
-      <p><strong>{t.launcher}.</strong> {launchers.length ? t.desktop : t.existing}</p>
+      <p><strong>{t.launcher}.</strong> {hasLauncher ? t.desktop : t.existing}</p>
     </details>
     <div class="checksums">
       <details>
@@ -92,12 +95,12 @@ const desktop: Array<typeof planned[number] | typeof launchers[number]> = previe
           ))}
         </dl>
       </details>
-      <a href={release.assets + 'SHA256SUMS'} download="SHA256SUMS">SHA256SUMS</a>
+      {release.hasSums && <a href={release.assets + 'SHA256SUMS'} download="SHA256SUMS">SHA256SUMS</a>}
     </div>
   </div>
   <p class="archives">
     {archives.map(archive => <a href={archive.page}>{t.archive} {archive.version}</a>)}
-    <span>{t.outdated}</span>
+    {!hasLauncher && <span>{t.outdated}</span>}
   </p>
 </div>
 <style>
@@ -111,7 +114,6 @@ const desktop: Array<typeof planned[number] | typeof launchers[number]> = previe
   .launcher strong { font:700 1.15rem Rubik,system-ui,sans-serif; }
   .launcher code { display:block; margin-top:5px; overflow-wrap:anywhere; }
   .launcher li p { margin-left:0; }
-  .launcher .btn { flex-wrap:wrap; background:var(--red); }
   .launcher > p { text-align:center; text-wrap:balance; max-width:760px; margin-inline:auto; }
   .dl { padding:0; list-style:none; align-items:flex-start; margin:0; gap:28px; }
   li { flex:1; min-width:0; }

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { gallery, hero } from '../data/gallery';
-import { clients, launchers, preview, release, showStory, size, version } from '../data/downloads';
+import { files, preview, release, showStory, size, version } from '../data/downloads';
 import { story } from '../data/story';
 import Icon from './Icon.astro';
 import ForestFrame from './ForestFrame.astro';
@@ -18,14 +18,11 @@ const t = lang === 'ru' ? {
   prev:'Previous scene', next:'Next scene', scenes:'In-game scenes', screens:'Screenshots',
 };
 const scenes = [hero, gallery[1], gallery[2]];
-const choices = clients.map(file => {
-  const launcher = launchers.find(l => l.platform === file.platform);
-  return {
-    file: launcher ?? file,
-    label: launcher ? t.launcher : `${t.direct} ${file.platform}`,
-    description: launcher ? `${file.platform} · ${version}` : `${t.version} ${version}`,
-  };
-});
+const choices = files.map(file => ({
+  file,
+  label: file.launcher ? t.launcher : `${t.direct} ${file.platform}`,
+  description: file.launcher ? `${file.platform} · ${version}` : `${t.version} ${version}`,
+}));
 const badge = preview ? (lang === 'ru' ? 'Анонс' : 'Preview') : t.version;
 ---
 <div class="hero">

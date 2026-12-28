@@ -4,22 +4,27 @@ import { featureVersion, packages, releases } from './packages.mjs';
 export const { version, published } = current;
 export const preview = import.meta.env.MODE === 'preview-025' && version !== featureVersion;
 export const showStory = preview || version === featureVersion;
-export const planned = preview ? packages(featureVersion).launchers : [];
+export const planned = preview ? packages(featureVersion).filter(file => file.launcher) : [];
 
 const inventory = packages(version);
-function verified(file: typeof inventory.clients[number]) {
-  const asset = current.files.find(a => a.name === file.name);
-  if (!asset || !Number.isSafeInteger(asset.bytes) || asset.bytes <= 0 || !/^[0-9a-f]{64}$/.test(asset.sha256)) {
-    throw new Error(`Missing release data for ${file.name}`);
-  }
-  return { ...file, ...asset };
+if (!Array.isArray(current.files) || current.files.length !== inventory.length ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(published) || new Date(published).toISOString().slice(0, 10) !== published) {
+  throw new Error('Invalid release inventory');
 }
 
-export const clients = inventory.clients.map(verified);
-export const launchers = inventory.launchers.map(verified);
+export const files = inventory.map(file => {
+  const asset = current.files.find(a => a.name === file.name);
+  if (!asset || !Number.isSafeInteger(asset.bytes) || asset.bytes <= 0 ||
+      typeof asset.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(asset.sha256)) {
+    throw new Error(`Invalid release data for ${file.name}`);
+  }
+  return { ...file, bytes: asset.bytes, sha256: asset.sha256 };
+});
+
 export const release = {
   page: `${releases}/tag/v${version}`,
   assets: `${releases}/download/v${version}/`,
+  hasSums: version === '0.24.0',
 };
 export const archives = ['0.24.0', '0.21.0'].filter(v => v !== version)
   .map(v => ({ version: v, page: `${releases}/tag/v${v}` }));
