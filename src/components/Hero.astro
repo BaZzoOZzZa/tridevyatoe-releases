@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { gallery, hero } from '../data/gallery';
-import { files, preview, release, showStory, size, version } from '../data/downloads';
+import { files, release, serverOnly, showStory, size, version } from '../data/downloads';
 import { story } from '../data/story';
 import Icon from './Icon.astro';
 import ForestFrame from './ForestFrame.astro';
@@ -11,10 +11,10 @@ interface Props { lang: 'ru' | 'en'; title: string; tagline: string }
 const { lang, title, tagline } = Astro.props;
 const [first, second] = title.split(' ');
 const t = lang === 'ru' ? {
-  download:'Скачать игру', other:'Другие платформы', launcher:'Скачать лаунчер', direct:'Скачать для', version:'Версия',
+  download:'Скачать игру', other:'Другие платформы', launcher:'Скачать лаунчер', direct:'Скачать для', version:serverOnly ? 'Клиент' : 'Версия',
   prev:'Предыдущая сцена', next:'Следующая сцена', scenes:'Сцены из игры', screens:'Скриншоты',
 } : {
-  download:'Download game', other:'Other platforms', launcher:'Download launcher', direct:'Download for', version:'Version',
+  download:'Download game', other:'Other platforms', launcher:'Download launcher', direct:'Download for', version:serverOnly ? 'Client' : 'Version',
   prev:'Previous scene', next:'Next scene', scenes:'In-game scenes', screens:'Screenshots',
 };
 const scenes = [hero, gallery[1], gallery[2]];
@@ -23,7 +23,7 @@ const choices = files.map(file => ({
   label: file.launcher ? t.launcher : `${t.direct} ${file.platform}`,
   description: file.launcher ? `${file.platform} · ${version}` : `${t.version} ${version}`,
 }));
-const badge = preview ? (lang === 'ru' ? 'Анонс' : 'Preview') : t.version;
+const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.version;
 ---
 <div class="hero">
   <a class="vista" href="#screens">
@@ -51,17 +51,17 @@ const badge = preview ? (lang === 'ru' ? 'Анонс' : 'Preview') : t.version;
       </h1>
       <p>{tagline}</p>
       <div class="actions">
-        <a class="primary" href={preview ? '#direct' : '#download'}>
+        <a class="primary" href={serverOnly ? '#direct' : '#download'}>
           <Icon name="download" size={30} />
           <span>{t.download}<small>{t.version} {version}</small></span>
         </a>
         {choices.map(({ file, label, description }) => (
-          <a hidden class="primary" data-os={file.platform} href={release.assets + file.name}>
+          <a hidden class="primary" data-os={file.platform} href={release.assets + file.name} aria-describedby={serverOnly ? 'install-note' : undefined}>
             <Icon name="download" size={30} />
             <span>{label}<small>{description} · {size(file.bytes, lang)}</small></span>
           </a>
         ))}
-        <a hidden class="other" href={preview ? '#direct' : '#download'}>{t.other}<Icon name="down" size={16} /></a>
+        <a hidden class="other" href={serverOnly ? '#direct' : '#download'}>{t.other}<Icon name="down" size={16} /></a>
       </div>
       <script is:inline>
         {

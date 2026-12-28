@@ -2,9 +2,12 @@ import current from './release.json';
 import { featureVersion, packages, releases } from './packages.mjs';
 
 export const { version, published } = current;
-export const preview = version === '0.24.0';
-export const showStory = preview || version === featureVersion;
-export const planned = preview ? packages(featureVersion).filter(file => file.launcher) : [];
+export const serverOnly = version === '0.24.0';
+export const showStory = serverOnly || version === featureVersion;
+export const compatibility = {
+  ru: `Основной сервер ${featureVersion} совместим с клиентом ${version}. Обновлять клиент не нужно.`,
+  en: `The main server (${featureVersion}) supports client ${version}. No client update is needed.`,
+};
 
 const inventory = packages(version);
 if (!Array.isArray(current.files) || current.files.length !== inventory.length ||

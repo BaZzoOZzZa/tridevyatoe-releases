@@ -1,9 +1,9 @@
 import { featureVersion } from './packages.mjs';
-import { preview, published } from './downloads';
+import { compatibility, published, serverOnly } from './downloads';
 
 export const story = {
   version: featureVersion,
-  date: preview ? '' : published,
+  date: serverOnly ? '' : published,
   title: { ru: 'По следам Колобка', en: 'On Kolobok’s trail' },
   intro: {
     ru: 'С окошка пропал Колобок, а вместе с ним и полотенце. На площади у колодца остался странный узор в муке. Загляните к Деду Тихону в Ивановом селе на Буяне. Чьей помощи попросите — Марфы или Жучки?',
@@ -13,7 +13,7 @@ export const story = {
     ru: 'У «Крошек на амбарном замке» новое начало. Выбор улики влияет на развязку. Если вы уже начали поиски во дворе, можно продолжить прежним путём.',
     en: 'The opening of Kolobok’s story has changed. Your choice of clue shapes the ending. If you already started in the yard, you can continue along the original route.',
   },
-  changes: {
+  changes: serverOnly ? { ru: [compatibility.ru], en: [compatibility.en] } : {
     ru: [
       'Подсказка над жителем покажет, можно ли взять или сдать поручение.',
       'В журнале появилась «Цепочка» с событиями истории. Как и прежде, у закреплённого поручения можно нажать «Путь». Кнопка доступна, когда маршрут готов.',

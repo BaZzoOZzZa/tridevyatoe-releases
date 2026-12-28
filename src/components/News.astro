@@ -17,7 +17,7 @@ const date = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', {
         <summary>
           <span class="meta">
             <strong>{n.version}</strong>
-            {n.date ? <time datetime={n.date}>{date.format(new Date(n.date))}</time> : (lang === 'ru' ? 'Анонс' : 'Preview')}
+            {n.date ? <time datetime={n.date}>{date.format(new Date(n.date))}</time> : (lang === 'ru' ? 'Основной сервер' : 'Main server')}
           </span>
           <span class="title">{n.title[lang]}</span>
           <Icon name="down" />

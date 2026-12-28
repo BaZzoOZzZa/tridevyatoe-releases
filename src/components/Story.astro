@@ -1,6 +1,6 @@
 ---
 import { story } from '../data/story';
-import { preview } from '../data/downloads';
+import { serverOnly } from '../data/downloads';
 import tikhon from '../assets/portraits/tikhon.svg?url';
 import marfa from '../assets/portraits/marfa.svg?url';
 import zhuchka from '../assets/portraits/zhuchka.svg?url';
@@ -9,8 +9,8 @@ import Icon from './Icon.astro';
 interface Props { lang: 'ru' | 'en' }
 const { lang } = Astro.props;
 const t = lang === 'ru'
-  ? { tag: preview ? 'Анонс версии' : 'Версия', names:'Марфа, Дед Тихон и Жучка', notes:'Что изменилось' }
-  : { tag: preview ? 'Coming in' : 'Version', names:'Marfa, Grandpa Tikhon and Zhuchka', notes:'What’s new' };
+  ? { tag: serverOnly ? 'Основной сервер' : 'Версия', names:'Марфа, Дед Тихон и Жучка', notes:'Что изменилось' }
+  : { tag: serverOnly ? 'Main server' : 'Version', names:'Marfa, Grandpa Tikhon and Zhuchka', notes:'What’s new' };
 ---
 <section class="wrap story" id="story" aria-labelledby="story-title">
   <div class="cast" role="img" aria-label={t.names}>
