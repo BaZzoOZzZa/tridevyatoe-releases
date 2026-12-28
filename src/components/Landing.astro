@@ -7,7 +7,7 @@ import Story from './Story.astro';
 import Flourish from './Flourish.astro';
 import Icon from './Icon.astro';
 import { captureVersion } from '../data/gallery';
-import { preview, showStory } from '../data/downloads';
+import { showStory } from '../data/downloads';
 import black from '../assets/fonts/Rubik-Black.woff2?url';
 import bold from '../assets/fonts/Rubik-Bold.woff2?url';
 
@@ -46,7 +46,7 @@ const helmet = base + 'brand/helmet.svg';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#102c2a" />
-    {preview && <meta name="robots" content="noindex, nofollow" />}
+    {import.meta.env.MODE === 'preview-025' && <meta name="robots" content="noindex, nofollow" />}
     <title>{t.title}</title>
     <meta name="description" content={t.tagline} />
     <link rel="icon" type="image/svg+xml" href={helmet} />

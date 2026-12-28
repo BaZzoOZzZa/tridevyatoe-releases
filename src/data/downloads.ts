@@ -2,7 +2,7 @@ import current from './release.json';
 import { featureVersion, packages, releases } from './packages.mjs';
 
 export const { version, published } = current;
-export const preview = import.meta.env.MODE === 'preview-025' && version !== featureVersion;
+export const preview = version === '0.24.0';
 export const showStory = preview || version === featureVersion;
 export const planned = preview ? packages(featureVersion).filter(file => file.launcher) : [];
 
