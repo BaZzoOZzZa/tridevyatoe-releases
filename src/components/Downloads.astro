@@ -18,10 +18,11 @@ const t = lang === 'ru' ? {
   run: 'Запустите', extract: 'Распакуйте ZIP и откройте',
   macWarning: 'macOS 12 или новее, Intel и Apple Silicon. Требуется Metal. Подпись ad hoc, без Developer ID и нотариализации Apple. Запуск на Mac не проверен. Gatekeeper может заблокировать приложение.',
   pending: 'Android 0.25.0 пока недоступен.',
-  replaces: 'Установите APK поверх 0.24.0. Пакет и подпись те же. Не удаляйте игру и не очищайте данные и кэш.',
-  modelsOnline: 'При первом входе нужен интернет для загрузки моделей с сервера (до 182 677 382 байт).',
+  replaces: 'Можно остаться на 0.24.0 или установить этот APK поверх неё. Пакет и подпись те же.',
+  downgrade: 'Установить 0.24.0 поверх 0.25.0 обычно нельзя. Не удаляйте игру — это сотрёт локальные данные и кэш.',
+  modelsOnline: 'При первом входе нужен интернет для загрузки моделей с сервера (до 175 МиБ).',
   offline: 'Не устанавливайте игру с нуля. Модели загружаются отдельно и сейчас недоступны. Без кэша не войти.',
-  keep: 'Запуск игры не проверен. Игра автоматически предложит обновление только для сборки с более высоким кодом версии.',
+  keep: 'Запуск игры не проверен. Автообновление предложит только сборку с более высоким кодом версии.',
   available: `Игру можно обновить до версии ${version}.`,
   launcherFile: 'Лаунчер',
   note: 'При первом запуске дождитесь загрузки моделей.',
@@ -44,8 +45,9 @@ const t = lang === 'ru' ? {
   run: 'Run', extract: 'Extract the ZIP and open',
   macWarning: 'macOS 12 or later, Intel and Apple Silicon. Requires Metal. Ad hoc signature only, without Developer ID or Apple notarization. Launch on Mac is untested. Gatekeeper may block the app.',
   pending: 'Android 0.25.0 is not available yet.',
-  replaces: 'Install the APK over 0.24.0. The package name and signing key are unchanged. Don’t uninstall the game or clear its data or cache.',
-  modelsOnline: 'At first sign-in, you need an internet connection to download game models from the server (up to 182,677,382 bytes).',
+  replaces: 'You can stay on 0.24.0 or install this APK over it. The package name and signing key are unchanged.',
+  downgrade: 'You usually can’t install 0.24.0 over 0.25.0. Don’t uninstall the game, as this deletes its local data and cache.',
+  modelsOnline: 'First sign-in requires internet access to download game models (up to 175 MiB).',
   offline: 'Do not install from scratch. Game models download separately and are currently unavailable. Sign-in requires cached models.',
   keep: 'Game launch is untested. The app only offers automatic updates for builds with a higher version code.',
   available: `You can update the game to version ${version}.`,
@@ -63,6 +65,7 @@ const t = lang === 'ru' ? {
   sums:'SHA-256 checksums', release:'Release page', archive:'Archive', minimum:`The minimum client version is ${version}.`,
 };
 const hasLauncher = files.some(f => f.launcher);
+const previousAndroid = (f: typeof files[number]) => version === '0.24.0' && f.platform === 'Android';
 const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linux' ? 'Linux x86_64' : f.platform;
 ---
 <div class="downloads">
@@ -105,7 +108,7 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
       <div class="compatibility">
         <p id="android-note">
           {modelsUnavailable && <strong>{t.offline} </strong>}
-          {t.replaces} {modelsUnavailable ? null : t.modelsOnline} {t.keep}
+          {t.replaces} {t.downgrade} {modelsUnavailable ? null : t.modelsOnline} {t.keep}
         </p>
       </div>
       <ul class="dl" aria-labelledby="android-preview">
@@ -143,13 +146,14 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
   <ul class="dl clients" aria-label={t.direct}>
     {directFiles.map(f => (
       <li>
-        <a class="btn" href={release.assets + f.name} aria-describedby={modelsUnavailable ? 'install-note' : undefined}
+        <a class="btn" href={release.assets + f.name}
+          aria-describedby={[modelsUnavailable && 'install-note', previousAndroid(f) && 'android-downgrade'].filter(Boolean).join(' ') || undefined}
           aria-label={`${t.download} · ${platform(f)} · ${version} · ${f.launcher ? t.launcherFile + ' · ' : ''}${size(f.bytes,lang)}`}>
           <Icon name={f.platform === 'Windows x64' ? 'Windows' : f.platform === 'Linux' ? 'Linux' : 'Android'} size={28} />
           <span>{platform(f)}<small>{version} · {f.launcher && t.launcherFile + ' · '}{size(f.bytes, lang)}</small></span>
           <Icon name="download" />
         </a>
-        <p>{f.howto[lang]}</p>
+        {previousAndroid(f) ? <p id="android-downgrade">{t.downgrade}</p> : <p>{f.howto[lang]}</p>}
       </li>
     ))}
   </ul>
