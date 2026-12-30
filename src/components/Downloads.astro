@@ -1,5 +1,6 @@
 ---
 import { archives, compatibility, files, release, serverOnly, size, version } from '../data/downloads';
+import { featureVersion } from '../data/packages.mjs';
 import Icon from './Icon.astro';
 
 interface Props { lang: 'ru' | 'en' }
@@ -10,7 +11,10 @@ const t = lang === 'ru' ? {
   launcherFile: 'Лаунчер',
   note: 'При первом запуске дождитесь загрузки моделей.',
   download: 'Скачать', direct: 'Прямая загрузка', launcher: 'Лаунчер для ПК',
-  models: 'Загрузка игровых моделей сейчас недоступна. После новой установки это может помешать входу в игру.',
+  upcoming: `Готовим к выпуску клиент ${featureVersion} для Windows, Linux и Android.`,
+  mac: `Сборка ${featureVersion} для macOS 12 и новее (Intel и Apple Silicon) экспериментальная. Запуск на Mac пока не проверен. Сборка недоступна для скачивания.`,
+  models: 'Игровые модели сейчас не загружаются. После новой установки первый вход может не удаться.',
+  cache: 'Если вы уже играли, сохраните установленную игру и не очищайте её кэш.',
   install: 'При первом запуске выберите «Скачать и играть».',
   update: 'Как обновить игру',
   android: 'На Android откройте игру, нажмите «Обновить» перед входом и подтвердите установку.',
@@ -22,7 +26,10 @@ const t = lang === 'ru' ? {
   launcherFile: 'Launcher',
   note: 'When you first start the game, wait for the models to finish loading.',
   download: 'Download', direct: 'Direct downloads', launcher: 'PC launcher',
-  models: 'Game models can’t be downloaded right now. This may prevent you from signing in after a fresh install.',
+  upcoming: `We’re preparing client ${featureVersion} for release on Windows, Linux and Android.`,
+  mac: `The experimental ${featureVersion} build for macOS 12 or later (Intel and Apple Silicon) hasn’t been tested on a Mac yet. It’s not available to download.`,
+  models: 'Game models can’t be downloaded right now. You may be unable to sign in after a fresh install.',
+  cache: 'If you’ve played before, keep the game installed and don’t clear its cache.',
   install: 'On first launch, select “Скачать и играть” (Download and play).',
   update: 'How to update',
   android: 'On Android, open the game, tap “Обновить” (Update) before signing in and confirm installation.',
@@ -42,7 +49,9 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
   {serverOnly && (
     <div class="compatibility">
       <p><strong>{compatibility[lang]}</strong></p>
-      <p id="install-note">{t.models}</p>
+      <p>{t.upcoming}</p>
+      <p>{t.mac}</p>
+      <p id="install-note"><strong>{t.models}</strong> {t.cache}</p>
     </div>
   )}
   <ul class="dl clients" aria-label={t.direct}>
