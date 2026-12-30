@@ -1,5 +1,5 @@
 ---
-import { archives, compatibility, files, release, serverOnly, size, version } from '../data/downloads';
+import { archives, compatibility, files, previewFiles, previewPage, previewSums, release, serverOnly, showPreview, size, version } from '../data/downloads';
 import { featureVersion } from '../data/packages.mjs';
 import Icon from './Icon.astro';
 
@@ -7,6 +7,13 @@ interface Props { lang: 'ru' | 'en' }
 const { lang } = Astro.props;
 const t = lang === 'ru' ? {
   channel: 'Стабильный клиент', news: 'Что нового',
+  preview: 'Предварительные сборки для ПК', experimental: 'Экспериментальная',
+  untested: 'Запуск этих сборок не проверен.',
+  winWarning: 'Файл EXE для Windows без подписи Authenticode. Microsoft Defender SmartScreen может показать предупреждение.',
+  bundled: 'В архивы Windows и Linux уже входят модели. Распакуйте архив полностью и оставьте папки Game и Data рядом.',
+  run: 'Запустите', extract: 'Распакуйте ZIP и откройте',
+  macWarning: 'macOS 12 или новее, Intel и Apple Silicon. Требуется Metal. Подпись ad hoc, без Developer ID и нотариализации Apple. Запуск на Mac не проверен. Gatekeeper может заблокировать приложение.',
+  pending: 'Android 0.25.0 пока недоступен. Для выпуска нужна работающая загрузка моделей.',
   available: `Игру можно обновить до версии ${version}.`,
   launcherFile: 'Лаунчер',
   note: 'При первом запуске дождитесь загрузки моделей.',
@@ -22,6 +29,13 @@ const t = lang === 'ru' ? {
   sums:'Контрольные суммы SHA-256', release:'Страница выпуска', archive:'Архив', minimum:`Минимальная версия клиента — ${version}.`,
 } : {
   channel: 'Stable client', news: 'What’s new',
+  preview: 'Desktop preview', experimental: 'Experimental',
+  untested: 'We haven’t verified that these builds launch.',
+  winWarning: 'The Windows EXE has no Authenticode signature. Microsoft Defender SmartScreen may show a warning.',
+  bundled: 'The Windows and Linux archives include models. Extract the entire archive and keep the Game and Data folders side by side.',
+  run: 'Run', extract: 'Extract the ZIP and open',
+  macWarning: 'macOS 12 or later, Intel and Apple Silicon. Requires Metal. Ad hoc signature only, without Developer ID or Apple notarization. Launch on Mac is untested. Gatekeeper may block the app.',
+  pending: 'Android 0.25.0 is not available yet. Model downloads need to be working before release.',
   available: `You can update the game to version ${version}.`,
   launcherFile: 'Launcher',
   note: 'When you first start the game, wait for the models to finish loading.',
@@ -40,6 +54,39 @@ const hasLauncher = files.some(f => f.launcher);
 const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linux' ? 'Linux x86_64' : f.platform;
 ---
 <div class="downloads">
+  {showPreview && (
+    <section class="preview" aria-labelledby="preview-title">
+      <h3 id="preview-title">{serverOnly ? t.preview : `macOS · ${t.experimental}`} · {featureVersion}</h3>
+      <div class="compatibility">
+        {serverOnly && <p id="preview-note"><strong>{t.untested}</strong> {t.bundled}</p>}
+        {serverOnly && <p id="win-note">{t.winWarning}</p>}
+        <p id="mac-note"><strong>Mac · {t.experimental}.</strong> {t.macWarning}</p>
+      </div>
+      <ul class="dl" aria-labelledby="preview-title">
+        {previewFiles.map(f => (
+          <li>
+            <a class="btn" href={f.url} aria-describedby={f.note}
+              aria-label={`${t.download} · ${f.platform} · ${t.preview} ${featureVersion} · ${size(f.bytes,lang)}`}>
+              <Icon name={f.icon} size={28} />
+              <span>{f.platform === 'Linux' ? 'Linux x86_64' : f.platform}
+                <small>{f.platform === 'Linux' ? 'tar.gz' : 'ZIP'} · {size(f.bytes,lang)}</small>
+              </span>
+              <Icon name="download" />
+            </a>
+            <p>{f.platform === 'macOS' ? t.extract : t.run} <code>{f.run}</code></p>
+          </li>
+        ))}
+      </ul>
+      <div class="checksums">
+        <details>
+          <summary>{t.sums} · {featureVersion}<Icon name="down" size={18} /></summary>
+          <dl>{previewFiles.map(f => <><dt><code>{f.name}</code></dt><dd><code>{f.sha256}</code></dd></>)}</dl>
+        </details>
+        <a href={previewSums} download="SHA256SUMS">SHA256SUMS · {featureVersion}</a>
+        <a href={previewPage}>{t.release} {featureVersion}</a>
+      </div>
+    </section>
+  )}
   <p class="meta">
     <strong>{t.channel} {version}</strong>
     <a href="#news">{t.news}</a>
@@ -49,8 +96,7 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
   {serverOnly && (
     <div class="compatibility">
       <p><strong>{compatibility[lang]}</strong></p>
-      <p>{t.upcoming}</p>
-      <p>{t.mac}</p>
+      {showPreview ? <p>{t.pending}</p> : <><p>{t.upcoming}</p><p>{t.mac}</p></>}
       <p id="install-note"><strong>{t.models}</strong> {t.cache}</p>
     </div>
   )}
@@ -108,6 +154,10 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
   h3 { font-size:1.55rem; margin:0 0 20px; gap:10px; text-align:center; scroll-margin-top:24px; }
   .launcher { margin:28px 0 32px; border-bottom:1px solid var(--line); padding-bottom:18px; }
   .compatibility { margin:0 auto 24px; }
+  .preview { margin:28px 0; border-bottom:1px solid var(--line); }
+  .preview .checksums { margin:16px 0; }
+  .preview .checksums a { padding-block:12px; }
+  .preview li:only-child { max-width:440px; }
   .launcher > p, .compatibility p { text-align:center; text-wrap:balance; max-width:760px; margin-inline:auto; }
   #install-note { color:var(--red); }
   .dl { padding:0; list-style:none; align-items:flex-start; margin:0; gap:28px; }

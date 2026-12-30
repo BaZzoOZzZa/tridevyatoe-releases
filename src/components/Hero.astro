@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { gallery, hero } from '../data/gallery';
-import { files, release, serverOnly, showStory, size, version } from '../data/downloads';
+import { files, previewFiles, release, serverOnly, showPreview, showStory, size, version } from '../data/downloads';
+import { featureVersion } from '../data/packages.mjs';
 import { story } from '../data/story';
 import Icon from './Icon.astro';
 import ForestFrame from './ForestFrame.astro';
@@ -13,18 +14,27 @@ const [first, second] = title.split(' ');
 const t = lang === 'ru' ? {
   download:'Выбрать платформу', other:'Другие платформы', launcher:'Скачать лаунчер', direct:'Скачать для', version:serverOnly ? 'Клиент' : 'Версия',
   firstLogin:'Первый вход может не удаться.', mac:'Для macOS загрузки пока нет.',
+  preview:'Предварительная', experimental:'Экспериментальная', untested:'Модели в архиве. Запуск не проверен.',
+  winPreview:'Модели в архиве. Запуск не проверен. EXE без подписи Authenticode. SmartScreen может показать предупреждение.',
+  macPreview:'macOS 12+ · Metal. Без Developer ID и нотариализации. Запуск не проверен. Gatekeeper может заблокировать приложение.',
+  stable:'Стабильная', platforms:'ПК и Android',
   prev:'Предыдущая сцена', next:'Следующая сцена', scenes:'Сцены из игры', screens:'Скриншоты',
 } : {
   download:'Choose a platform', other:'Other platforms', launcher:'Download launcher', direct:'Download for', version:serverOnly ? 'Client' : 'Version',
   firstLogin:'Your first sign-in may fail.', mac:'No download is available for macOS yet.',
+  preview:'Preview', experimental:'Experimental', untested:'Models included. Launch untested.',
+  winPreview:'Models included. Launch untested. The EXE has no Authenticode signature. SmartScreen may show a warning.',
+  macPreview:'macOS 12+ · Metal. No Developer ID or notarization. Launch untested. Gatekeeper may block the app.',
+  stable:'Stable', platforms:'Desktop and Android',
   prev:'Previous scene', next:'Next scene', scenes:'In-game scenes', screens:'Screenshots',
 };
 const scenes = [hero, gallery[1], gallery[2]];
-const choices = files.map(file => ({
+const choices = files.filter(file => !showPreview || !previewFiles.some(f => f.platform === file.platform)).map(file => ({
   file,
   label: file.launcher ? t.launcher : `${t.direct} ${file.platform}`,
-  description: file.launcher ? `${file.platform} · ${version}` : `${t.version} ${version}`,
+  description: file.launcher ? `${file.platform} · ${version}` : `${showPreview ? t.stable : t.version} ${version}`,
 }));
+const target = serverOnly && !showPreview ? '#direct' : '#download';
 const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.version;
 ---
 <div class="hero">
@@ -53,33 +63,48 @@ const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.versi
       </h1>
       <p>{tagline}</p>
       <div class="actions">
-        <a class="primary" href={serverOnly ? '#direct' : '#download'}>
+        <a class="primary" href={target}>
           <Icon name="down" size={30} />
-          <span>{t.download}<small>{t.version} {version}</small></span>
+          <span>{t.download}<small>{showPreview ? t.platforms : `${t.version} ${version}`}</small></span>
         </a>
+        {showPreview && previewFiles.map(file => (
+          <a hidden class="primary" data-os={file.platform} href={file.url}
+            data-note={file.platform === 'macOS' ? t.macPreview : file.icon === 'Windows' ? t.winPreview : t.untested}
+            aria-describedby={file.note}>
+            <Icon name="download" size={30} />
+            <span>{t.direct} {file.platform}
+              <small>{file.platform === 'macOS' ? t.experimental : t.preview} {featureVersion} · {size(file.bytes, lang)}</small>
+            </span>
+          </a>
+        ))}
         {choices.map(({ file, label, description }) => (
           <a hidden class="primary" data-os={file.platform} href={release.assets + file.name} aria-describedby={serverOnly ? 'install-note' : undefined}>
             <Icon name="download" size={30} />
             <span>{label}<small>{description} · {size(file.bytes, lang)}</small></span>
           </a>
         ))}
-        {serverOnly && <small class="notice" data-mac={t.mac}>{t.firstLogin}</small>}
-        <a hidden class="other" href={serverOnly ? '#direct' : '#download'}>{t.other}<Icon name="down" size={16} /></a>
+        {(serverOnly || showPreview) && <small class="notice" hidden={!serverOnly} data-mac={showPreview ? undefined : t.mac}>{serverOnly && t.firstLogin}</small>}
+        <a hidden class="other" href={target}>{t.other}<Icon name="down" size={16} /></a>
       </div>
       <script is:inline>
         {
           const ua = navigator.userAgent;
           const os = /Android/.test(ua) ? 'Android'
             : /Windows NT/.test(ua) && /Win64|WOW64|x64/.test(ua) ? 'Windows x64'
-            : /Linux x86_64/.test(ua) ? 'Linux' : null;
+            : /Linux x86_64/.test(ua) ? 'Linux'
+            : /Macintosh/.test(ua) && navigator.maxTouchPoints <= 1 ? 'macOS' : null;
           const choice = os && document.querySelector(`.actions [data-os="${os}"]`);
+          const notice = document.querySelector('.actions .notice');
           if (choice) {
             document.querySelector('.actions .primary')?.setAttribute('hidden', '');
             document.querySelector('.actions .other')?.removeAttribute('hidden');
             choice.removeAttribute('hidden');
-          } else if (/Macintosh/.test(ua) && navigator.maxTouchPoints <= 1) {
-            const notice = document.querySelector('.actions .notice');
-            if (notice) notice.textContent = notice.dataset.mac;
+            if (notice && choice.dataset.note) {
+              notice.textContent = choice.dataset.note;
+              notice.hidden = false;
+            }
+          } else if (os === 'macOS' && notice?.dataset.mac) {
+            notice.textContent = notice.dataset.mac;
           }
         }
       </script>

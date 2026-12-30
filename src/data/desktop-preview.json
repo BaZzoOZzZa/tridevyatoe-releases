@@ -1,0 +1,21 @@
+{
+  "published": false,
+  "tag": "v0.25.0-desktop-preview.1",
+  "files": [
+    {
+      "name": "tridevyatoe-0.25.0-windows-x64-with-models.zip",
+      "bytes": 556192217,
+      "sha256": "473d49e86068bfe13c62fd3f5fd5239ac06a0c9e69a8c8a215d9ba80471a4542"
+    },
+    {
+      "name": "tridevyatoe-0.25.0-linux-with-models.tar.gz",
+      "bytes": 554862094,
+      "sha256": "649493ca240ae56de100ecacdf9a6306d40087369c2d8b51328554bd04a9da46"
+    },
+    {
+      "name": "Tridevyatoe-0.25.0-macOS-universal-experimental.zip",
+      "bytes": 564187329,
+      "sha256": "842dc9ffdd2367f46d5bacfb155166c82dbe3d2fde344b5bb002e6562ce31d9b"
+    }
+  ]
+}
