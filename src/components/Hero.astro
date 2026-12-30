@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { gallery, hero } from '../data/gallery';
-import { files, previewFiles, release, serverOnly, showPreview, showStory, size, version } from '../data/downloads';
+import { androidPreview, modelsUnavailable, files, previewFiles, release, serverOnly, showPreview, showStory, size, version } from '../data/downloads';
 import { featureVersion } from '../data/packages.mjs';
 import { story } from '../data/story';
 import Icon from './Icon.astro';
@@ -14,7 +14,7 @@ const [first, second] = title.split(' ');
 const t = lang === 'ru' ? {
   download:'Выбрать платформу', other:'Другие платформы', launcher:'Скачать лаунчер', direct:'Скачать для', version:serverOnly ? 'Клиент' : 'Версия',
   firstLogin:'Загрузка моделей пока недоступна. Без кэша войти нельзя.', mac:'Для macOS загрузки пока нет.',
-  android:'Android · клиент', before:'Перед установкой',
+  android:'Android', before:'Перед установкой',
   all:'Все версии', macShort:'macOS (эксп.)',
   preview:'Предварительная', experimental:'Экспериментальная', untested:'Модели в архиве. Запуск не проверен.',
   winPreview:'Модели в архиве. Запуск не проверен. EXE без подписи Authenticode. SmartScreen может показать предупреждение.',
@@ -24,7 +24,7 @@ const t = lang === 'ru' ? {
 } : {
   download:'Choose a platform', other:'Other platforms', launcher:'Download launcher', direct:'Download for', version:serverOnly ? 'Client' : 'Version',
   firstLogin:'Model downloads are offline. Sign-in requires cached models.', mac:'No download is available for macOS yet.',
-  android:'Android · Client', before:'Before installing',
+  android:'Android', before:'Before installing',
   all:'All versions', macShort:'macOS (experimental)',
   preview:'Preview', experimental:'Experimental', untested:'Models included. Launch untested.',
   winPreview:'Models included. Launch untested. The EXE has no Authenticode signature. SmartScreen may show a warning.',
@@ -83,17 +83,19 @@ const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.versi
           </a>
         ))}
         {choices.map(({ file, label, description }) => serverOnly && file.platform === 'Android' ? (
-          <a hidden class="primary" data-os="Android" href="#direct" data-note={t.firstLogin} aria-describedby="install-note">
+          <a hidden class="primary" data-os="Android" href={androidPreview ? '#android-preview' : '#direct'}
+            data-note={modelsUnavailable ? t.firstLogin : undefined}
+            aria-describedby={androidPreview ? 'android-note' : modelsUnavailable ? 'install-note' : undefined}>
             <Icon name="down" size={30} />
-            <span>{t.android} {version}<small>{t.before}</small></span>
+            <span>{t.android} {androidPreview ? `${featureVersion} Preview` : version}<small>{t.before}</small></span>
           </a>
         ) : (
-          <a hidden class="primary" data-os={file.platform} href={release.assets + file.name} aria-describedby={serverOnly ? 'install-note' : undefined}>
+          <a hidden class="primary" data-os={file.platform} href={release.assets + file.name} aria-describedby={modelsUnavailable ? 'install-note' : undefined}>
             <Icon name="download" size={30} />
             <span>{label}<small>{description} · {size(file.bytes, lang)}</small></span>
           </a>
         ))}
-        {(serverOnly || showPreview) && <small class="notice" hidden={showPreview} data-mac={showPreview ? undefined : t.mac}>{serverOnly && !showPreview && t.firstLogin}</small>}
+        {(serverOnly || showPreview) && <small class="notice" hidden={showPreview || !modelsUnavailable} data-mac={showPreview ? undefined : t.mac}>{modelsUnavailable && !showPreview && t.firstLogin}</small>}
         {desktopPreview ? (
           <div class="other">
             <span hidden data-desktop-version>{featureVersion} Preview</span>

@@ -1,3 +1,4 @@
+import android from './android-preview.json';
 import current from './release.json';
 import preview from './desktop-preview.json';
 import { featureVersion, packages, releases } from './packages.mjs';
@@ -8,6 +9,19 @@ export const serverOnly = version === '0.24.0';
 export const showPreview = preview.published || import.meta.env.MODE === 'desktop-preview';
 export const previewPage = `${releases}/tag/${preview.tag}`;
 export const previewSums = `${releases}/download/${preview.tag}/SHA256SUMS`;
+export const modelsUnavailable = serverOnly && !android.modelsAvailable;
+const apk = android.file as { name: string; bytes: number; sha256: string } | null;
+if (typeof android.modelsAvailable !== 'boolean' || (apk !== null && (
+    !apk || apk.name !== packages(featureVersion).find(f => f.platform === 'Android')?.name ||
+    !Number.isSafeInteger(apk.bytes) || apk.bytes <= 0 ||
+    typeof apk.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(apk.sha256)))) {
+  throw new Error('Invalid Android preview data');
+}
+const androidTag = 'v0.25.0-android-preview.1';
+export const androidPreview = serverOnly && apk ? {
+  ...apk, url: `${releases}/download/${androidTag}/${apk.name}`,
+  page: `${releases}/tag/${androidTag}`,
+} : null;
 const desktop = [
   { platform: 'Windows x64', icon: 'Windows', name: 'tridevyatoe-0.25.0-windows-x64-with-models.zip', run: 'Game/Tridevyatoe.exe' },
   { platform: 'Linux', icon: 'Linux', name: 'tridevyatoe-0.25.0-linux-with-models.tar.gz', run: 'Game/Tridevyatoe.x86_64' },

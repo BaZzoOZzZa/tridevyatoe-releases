@@ -1,5 +1,5 @@
 ---
-import { archives, compatibility, files, previewFiles, previewPage, previewSums, release, serverOnly, showPreview, size, version } from '../data/downloads';
+import { androidPreview, modelsUnavailable, archives, compatibility, files, previewFiles, previewPage, previewSums, release, serverOnly, showPreview, size, version } from '../data/downloads';
 import { featureVersion } from '../data/packages.mjs';
 import Icon from './Icon.astro';
 
@@ -18,6 +18,10 @@ const t = lang === 'ru' ? {
   run: 'Запустите', extract: 'Распакуйте ZIP и откройте',
   macWarning: 'macOS 12 или новее, Intel и Apple Silicon. Требуется Metal. Подпись ad hoc, без Developer ID и нотариализации Apple. Запуск на Mac не проверен. Gatekeeper может заблокировать приложение.',
   pending: 'Android 0.25.0 пока недоступен.',
+  replaces: 'Установите APK поверх 0.24.0. Пакет и подпись те же. Не удаляйте игру и не очищайте данные и кэш.',
+  modelsOnline: 'При первом входе нужен интернет для загрузки моделей с сервера (до 182 677 382 байт).',
+  offline: 'Не устанавливайте игру с нуля. Модели загружаются отдельно и сейчас недоступны. Без кэша не войти.',
+  keep: 'Запуск игры не проверен. Игра автоматически предложит обновление только для сборки с более высоким кодом версии.',
   available: `Игру можно обновить до версии ${version}.`,
   launcherFile: 'Лаунчер',
   note: 'При первом запуске дождитесь загрузки моделей.',
@@ -40,6 +44,10 @@ const t = lang === 'ru' ? {
   run: 'Run', extract: 'Extract the ZIP and open',
   macWarning: 'macOS 12 or later, Intel and Apple Silicon. Requires Metal. Ad hoc signature only, without Developer ID or Apple notarization. Launch on Mac is untested. Gatekeeper may block the app.',
   pending: 'Android 0.25.0 is not available yet.',
+  replaces: 'Install the APK over 0.24.0. The package name and signing key are unchanged. Don’t uninstall the game or clear its data or cache.',
+  modelsOnline: 'At first sign-in, you need an internet connection to download game models from the server (up to 182,677,382 bytes).',
+  offline: 'Do not install from scratch. Game models download separately and are currently unavailable. Sign-in requires cached models.',
+  keep: 'Game launch is untested. The app only offers automatic updates for builds with a higher version code.',
   available: `You can update the game to version ${version}.`,
   launcherFile: 'Launcher',
   note: 'When you first start the game, wait for the models to finish loading.',
@@ -91,6 +99,33 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
       </div>
     </section>
   )}
+  {androidPreview && (
+    <section class="preview" aria-labelledby="android-preview">
+      <h3 id="android-preview">Android · {featureVersion} Preview</h3>
+      <div class="compatibility">
+        <p id="android-note">
+          {modelsUnavailable && <strong>{t.offline} </strong>}
+          {t.replaces} {modelsUnavailable ? null : t.modelsOnline} {t.keep}
+        </p>
+      </div>
+      <ul class="dl" aria-labelledby="android-preview">
+        <li>
+          <a class="btn" href={androidPreview.url} aria-describedby="android-note">
+            <Icon name="Android" size={28} />
+            <span>{t.download} APK<small>Android · {featureVersion} Preview · {size(androidPreview.bytes, lang)}</small></span>
+            <Icon name="download" />
+          </a>
+        </li>
+      </ul>
+      <div class="checksums">
+        <details>
+          <summary>{t.sums} · Android<Icon name="down" size={18} /></summary>
+          <dl><dt><code>{androidPreview.name}</code></dt><dd><code>{androidPreview.sha256}</code></dd></dl>
+        </details>
+        <a href={androidPreview.page}>{t.release} · Android {featureVersion} Preview</a>
+      </div>
+    </section>
+  )}
   <p class="meta">
     <strong>{t.channel} {version}</strong>
     <a href="#news">{t.news}</a>
@@ -101,13 +136,14 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
     <div class="compatibility">
       <p><strong>{compatibility[lang]}</strong></p>
       {!showPreview && <><p>{t.upcoming}</p><p>{t.mac}</p></>}
-      <p id="install-note"><strong>{showPreview && t.pending} {t.models}</strong> {t.cache}</p>
+      {showPreview && !androidPreview && <p>{t.pending}</p>}
+      {modelsUnavailable && <p id="install-note"><strong>{t.models}</strong> {t.cache}</p>}
     </div>
   )}
   <ul class="dl clients" aria-label={t.direct}>
     {directFiles.map(f => (
       <li>
-        <a class="btn" href={release.assets + f.name} aria-describedby={serverOnly ? 'install-note' : undefined}
+        <a class="btn" href={release.assets + f.name} aria-describedby={modelsUnavailable ? 'install-note' : undefined}
           aria-label={`${t.download} · ${platform(f)} · ${version} · ${f.launcher ? t.launcherFile + ' · ' : ''}${size(f.bytes,lang)}`}>
           <Icon name={f.platform === 'Windows x64' ? 'Windows' : f.platform === 'Linux' ? 'Linux' : 'Android'} size={28} />
           <span>{platform(f)}<small>{version} · {f.launcher && t.launcherFile + ' · '}{size(f.bytes, lang)}</small></span>
@@ -163,7 +199,7 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
   .preview .checksums a { padding-block:12px; }
   .preview li:only-child { max-width:440px; }
   .launcher > p, .compatibility p { text-align:center; text-wrap:balance; max-width:760px; margin-inline:auto; }
-  #install-note { color:var(--red); }
+  #install-note, #android-note strong { color:var(--red); }
   .dl { padding:0; list-style:none; align-items:flex-start; margin:0; gap:28px; }
   li { flex:1; min-width:0; }
   .btn {
