@@ -13,18 +13,22 @@ const { lang, title, tagline } = Astro.props;
 const [first, second] = title.split(' ');
 const t = lang === 'ru' ? {
   download:'Выбрать платформу', other:'Другие платформы', launcher:'Скачать лаунчер', direct:'Скачать для', version:serverOnly ? 'Клиент' : 'Версия',
-  firstLogin:'Первый вход может не удаться.', mac:'Для macOS загрузки пока нет.',
+  firstLogin:'Загрузка моделей пока недоступна. Без кэша войти нельзя.', mac:'Для macOS загрузки пока нет.',
+  android:'Android · клиент', before:'Перед установкой',
+  all:'Все версии', macShort:'macOS (эксп.)',
   preview:'Предварительная', experimental:'Экспериментальная', untested:'Модели в архиве. Запуск не проверен.',
   winPreview:'Модели в архиве. Запуск не проверен. EXE без подписи Authenticode. SmartScreen может показать предупреждение.',
-  macPreview:'macOS 12+ · Metal. Без Developer ID и нотариализации. Запуск не проверен. Gatekeeper может заблокировать приложение.',
+  macPreview:'Модели в архиве. macOS 12+ · Metal. Без Developer ID и нотариализации. Запуск не проверен. Gatekeeper может заблокировать приложение.',
   stable:'Стабильная', platforms:'ПК и Android',
   prev:'Предыдущая сцена', next:'Следующая сцена', scenes:'Сцены из игры', screens:'Скриншоты',
 } : {
   download:'Choose a platform', other:'Other platforms', launcher:'Download launcher', direct:'Download for', version:serverOnly ? 'Client' : 'Version',
-  firstLogin:'Your first sign-in may fail.', mac:'No download is available for macOS yet.',
+  firstLogin:'Model downloads are offline. Sign-in requires cached models.', mac:'No download is available for macOS yet.',
+  android:'Android · Client', before:'Before installing',
+  all:'All versions', macShort:'macOS (experimental)',
   preview:'Preview', experimental:'Experimental', untested:'Models included. Launch untested.',
   winPreview:'Models included. Launch untested. The EXE has no Authenticode signature. SmartScreen may show a warning.',
-  macPreview:'macOS 12+ · Metal. No Developer ID or notarization. Launch untested. Gatekeeper may block the app.',
+  macPreview:'Models included. macOS 12+ · Metal. No Developer ID or notarization. Launch untested. Gatekeeper may block the app.',
   stable:'Stable', platforms:'Desktop and Android',
   prev:'Previous scene', next:'Next scene', scenes:'In-game scenes', screens:'Screenshots',
 };
@@ -35,6 +39,7 @@ const choices = files.filter(file => !showPreview || !previewFiles.some(f => f.p
   description: file.launcher ? `${file.platform} · ${version}` : `${showPreview ? t.stable : t.version} ${version}`,
 }));
 const target = serverOnly && !showPreview ? '#direct' : '#download';
+const desktopPreview = serverOnly && showPreview;
 const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.version;
 ---
 <div class="hero">
@@ -65,26 +70,42 @@ const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.versi
       <div class="actions">
         <a class="primary" href={target}>
           <Icon name="down" size={30} />
-          <span>{t.download}<small>{showPreview ? t.platforms : `${t.version} ${version}`}</small></span>
+          <span>{t.download}<small>{desktopPreview ? `${featureVersion} Preview · Windows / Linux / macOS` : showPreview ? t.platforms : `${t.version} ${version}`}</small></span>
         </a>
         {showPreview && previewFiles.map(file => (
           <a hidden class="primary" data-os={file.platform} href={file.url}
             data-note={file.platform === 'macOS' ? t.macPreview : file.icon === 'Windows' ? t.winPreview : t.untested}
             aria-describedby={file.note}>
             <Icon name="download" size={30} />
-            <span>{t.direct} {file.platform}
-              <small>{file.platform === 'macOS' ? t.experimental : t.preview} {featureVersion} · {size(file.bytes, lang)}</small>
+            <span>{t.direct} {file.platform} · {featureVersion}
+              <small>{file.platform === 'macOS' ? t.experimental : t.preview} · {size(file.bytes, lang)}</small>
             </span>
           </a>
         ))}
-        {choices.map(({ file, label, description }) => (
+        {choices.map(({ file, label, description }) => serverOnly && file.platform === 'Android' ? (
+          <a hidden class="primary" data-os="Android" href="#direct" data-note={t.firstLogin} aria-describedby="install-note">
+            <Icon name="down" size={30} />
+            <span>{t.android} {version}<small>{t.before}</small></span>
+          </a>
+        ) : (
           <a hidden class="primary" data-os={file.platform} href={release.assets + file.name} aria-describedby={serverOnly ? 'install-note' : undefined}>
             <Icon name="download" size={30} />
             <span>{label}<small>{description} · {size(file.bytes, lang)}</small></span>
           </a>
         ))}
-        {(serverOnly || showPreview) && <small class="notice" hidden={!serverOnly} data-mac={showPreview ? undefined : t.mac}>{serverOnly && t.firstLogin}</small>}
-        <a hidden class="other" href={target}>{t.other}<Icon name="down" size={16} /></a>
+        {(serverOnly || showPreview) && <small class="notice" hidden={showPreview} data-mac={showPreview ? undefined : t.mac}>{serverOnly && !showPreview && t.firstLogin}</small>}
+        {desktopPreview ? (
+          <div class="other">
+            <span hidden data-desktop-version>{featureVersion} Preview</span>
+            {previewFiles.map(file => (
+              <a href={file.url} data-alternate={file.platform} aria-describedby={file.note}
+                aria-label={`${t.direct} ${file.platform} · ${featureVersion} · ${file.icon === 'macOS' ? t.experimental : t.preview}`}>
+                {file.icon === 'macOS' ? t.macShort : file.icon}
+              </a>
+            ))}
+            <a href={target}>{t.all}<Icon name="down" size={16} /></a>
+          </div>
+        ) : <a hidden class="other" href={target}>{t.other}<Icon name="down" size={16} /></a>}
       </div>
       <script is:inline>
         {
@@ -98,6 +119,8 @@ const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.versi
           if (choice) {
             document.querySelector('.actions .primary')?.setAttribute('hidden', '');
             document.querySelector('.actions .other')?.removeAttribute('hidden');
+            document.querySelector(`.actions [data-alternate="${os}"]`)?.setAttribute('hidden', '');
+            if (os === 'Android') document.querySelector('[data-desktop-version]')?.removeAttribute('hidden');
             choice.removeAttribute('hidden');
             if (notice && choice.dataset.note) {
               notice.textContent = choice.dataset.note;
@@ -203,6 +226,8 @@ const badge = serverOnly ? (lang === 'ru' ? 'Сервер' : 'Server') : t.versi
   .other { display:flex; gap:7px; align-items:center; min-height:44px; margin-top:14px; color:#fff6e2; font-weight:600; text-shadow:0 1px 3px #051e1b; }
   .notice { margin-top:20px; color:var(--gold); font-weight:700; text-wrap:balance; text-shadow:0 1px 3px #051e1b; }
   .notice + .other { margin-top:0; }
+  div.other { flex-wrap:wrap; justify-content:center; gap:0 16px; }
+  .other a { display:flex; align-items:center; gap:4px; min-height:44px; color:inherit; }
   .scene-nav {
     position:absolute; left:53%; width:39%; bottom:10%; display:flex;
     justify-content:center; align-items:center; gap:16px; pointer-events:none;

@@ -5,45 +5,49 @@ import Icon from './Icon.astro';
 
 interface Props { lang: 'ru' | 'en' }
 const { lang } = Astro.props;
+const desktopPreview = serverOnly && showPreview;
+const directFiles = desktopPreview
+  ? [...files.filter(f => f.platform === 'Android'), ...files.filter(f => f.platform !== 'Android')]
+  : files;
 const t = lang === 'ru' ? {
-  channel: 'Стабильный клиент', news: 'Что нового',
-  preview: 'Предварительные сборки для ПК', experimental: 'Экспериментальная',
+  channel: desktopPreview ? 'Предыдущая стабильная версия' : 'Стабильный клиент', news: 'Что нового',
+  preview: 'Предварительные сборки для ПК', experimental: 'Экспериментальная', macLabel: 'macOS (эксп.)',
   untested: 'Запуск этих сборок не проверен.',
   winWarning: 'Файл EXE для Windows без подписи Authenticode. Microsoft Defender SmartScreen может показать предупреждение.',
-  bundled: 'В архивы Windows и Linux уже входят модели. Распакуйте архив полностью и оставьте папки Game и Data рядом.',
+  bundled: 'Все три архива содержат игровые модели. В Windows и Linux распакуйте архив полностью и оставьте папки Game и Data рядом.',
   run: 'Запустите', extract: 'Распакуйте ZIP и откройте',
   macWarning: 'macOS 12 или новее, Intel и Apple Silicon. Требуется Metal. Подпись ad hoc, без Developer ID и нотариализации Apple. Запуск на Mac не проверен. Gatekeeper может заблокировать приложение.',
-  pending: 'Android 0.25.0 пока недоступен. Для выпуска нужна работающая загрузка моделей.',
+  pending: 'Android 0.25.0 пока недоступен.',
   available: `Игру можно обновить до версии ${version}.`,
   launcherFile: 'Лаунчер',
   note: 'При первом запуске дождитесь загрузки моделей.',
   download: 'Скачать', direct: 'Прямая загрузка', launcher: 'Лаунчер для ПК',
   upcoming: `Готовим к выпуску клиент ${featureVersion} для Windows, Linux и Android.`,
   mac: `Сборка ${featureVersion} для macOS 12 и новее (Intel и Apple Silicon) экспериментальная. Запуск на Mac пока не проверен. Сборка недоступна для скачивания.`,
-  models: 'Игровые модели сейчас не загружаются. После новой установки первый вход может не удаться.',
-  cache: 'Если вы уже играли, сохраните установленную игру и не очищайте её кэш.',
+  models: 'Загрузка игровых моделей временно недоступна. После новой установки без кэша войти в игру нельзя.',
+  cache: 'Уже играете? Не удаляйте игру и не очищайте данные и кэш.',
   install: 'При первом запуске выберите «Скачать и играть».',
   update: 'Как обновить игру',
   android: 'На Android откройте игру, нажмите «Обновить» перед входом и подтвердите установку.',
   desktop: 'Чтобы обновить игру, нажмите в лаунчере «Проверить обновления». Если доступна новая версия, нажмите «Обновить», затем «Играть».',
   sums:'Контрольные суммы SHA-256', release:'Страница выпуска', archive:'Архив', minimum:`Минимальная версия клиента — ${version}.`,
 } : {
-  channel: 'Stable client', news: 'What’s new',
-  preview: 'Desktop preview', experimental: 'Experimental',
+  channel: desktopPreview ? 'Previous stable version' : 'Stable client', news: 'What’s new',
+  preview: 'Desktop preview', experimental: 'Experimental', macLabel: 'macOS (experimental)',
   untested: 'We haven’t verified that these builds launch.',
   winWarning: 'The Windows EXE has no Authenticode signature. Microsoft Defender SmartScreen may show a warning.',
-  bundled: 'The Windows and Linux archives include models. Extract the entire archive and keep the Game and Data folders side by side.',
+  bundled: 'All three archives include game models. On Windows and Linux, extract the entire archive and keep the Game and Data folders side by side.',
   run: 'Run', extract: 'Extract the ZIP and open',
   macWarning: 'macOS 12 or later, Intel and Apple Silicon. Requires Metal. Ad hoc signature only, without Developer ID or Apple notarization. Launch on Mac is untested. Gatekeeper may block the app.',
-  pending: 'Android 0.25.0 is not available yet. Model downloads need to be working before release.',
+  pending: 'Android 0.25.0 is not available yet.',
   available: `You can update the game to version ${version}.`,
   launcherFile: 'Launcher',
   note: 'When you first start the game, wait for the models to finish loading.',
   download: 'Download', direct: 'Direct downloads', launcher: 'PC launcher',
   upcoming: `We’re preparing client ${featureVersion} for release on Windows, Linux and Android.`,
   mac: `The experimental ${featureVersion} build for macOS 12 or later (Intel and Apple Silicon) hasn’t been tested on a Mac yet. It’s not available to download.`,
-  models: 'Game models can’t be downloaded right now. You may be unable to sign in after a fresh install.',
-  cache: 'If you’ve played before, keep the game installed and don’t clear its cache.',
+  models: 'Game model downloads are temporarily unavailable. You can’t sign in on a fresh install without cached models.',
+  cache: 'Already playing? Don’t uninstall the game or clear its data or cache.',
   install: 'On first launch, select “Скачать и играть” (Download and play).',
   update: 'How to update',
   android: 'On Android, open the game, tap “Обновить” (Update) before signing in and confirm installation.',
@@ -57,18 +61,13 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
   {showPreview && (
     <section class="preview" aria-labelledby="preview-title">
       <h3 id="preview-title">{serverOnly ? t.preview : `macOS · ${t.experimental}`} · {featureVersion}</h3>
-      <div class="compatibility">
-        {serverOnly && <p id="preview-note"><strong>{t.untested}</strong> {t.bundled}</p>}
-        {serverOnly && <p id="win-note">{t.winWarning}</p>}
-        <p id="mac-note"><strong>Mac · {t.experimental}.</strong> {t.macWarning}</p>
-      </div>
       <ul class="dl" aria-labelledby="preview-title">
         {previewFiles.map(f => (
           <li>
             <a class="btn" href={f.url} aria-describedby={f.note}
-              aria-label={`${t.download} · ${f.platform} · ${t.preview} ${featureVersion} · ${size(f.bytes,lang)}`}>
+              aria-label={`${t.download} · ${f.platform} · ${f.icon === 'macOS' ? t.experimental : t.preview} ${featureVersion} · ${size(f.bytes,lang)}`}>
               <Icon name={f.icon} size={28} />
-              <span>{f.platform === 'Linux' ? 'Linux x86_64' : f.platform}
+              <span>{f.platform === 'Linux' ? 'Linux x86_64' : f.icon === 'macOS' ? t.macLabel : f.platform}
                 <small>{f.platform === 'Linux' ? 'tar.gz' : 'ZIP'} · {size(f.bytes,lang)}</small>
               </span>
               <Icon name="download" />
@@ -77,6 +76,11 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
           </li>
         ))}
       </ul>
+      <div class="compatibility">
+        {serverOnly && <p id="preview-note"><strong>{t.untested}</strong> {t.bundled}</p>}
+        {serverOnly && <p id="win-note">{t.winWarning}</p>}
+        <p id="mac-note"><strong>Mac · {t.experimental}.</strong> {t.macWarning}</p>
+      </div>
       <div class="checksums">
         <details>
           <summary>{t.sums} · {featureVersion}<Icon name="down" size={18} /></summary>
@@ -96,17 +100,17 @@ const platform = (f: typeof files[number]) => f.launcher && f.platform === 'Linu
   {serverOnly && (
     <div class="compatibility">
       <p><strong>{compatibility[lang]}</strong></p>
-      {showPreview ? <p>{t.pending}</p> : <><p>{t.upcoming}</p><p>{t.mac}</p></>}
-      <p id="install-note"><strong>{t.models}</strong> {t.cache}</p>
+      {!showPreview && <><p>{t.upcoming}</p><p>{t.mac}</p></>}
+      <p id="install-note"><strong>{showPreview && t.pending} {t.models}</strong> {t.cache}</p>
     </div>
   )}
   <ul class="dl clients" aria-label={t.direct}>
-    {files.map(f => (
+    {directFiles.map(f => (
       <li>
         <a class="btn" href={release.assets + f.name} aria-describedby={serverOnly ? 'install-note' : undefined}
-          aria-label={`${t.download} · ${platform(f)} · ${f.launcher ? t.launcherFile + ' · ' : ''}${size(f.bytes,lang)}`}>
+          aria-label={`${t.download} · ${platform(f)} · ${version} · ${f.launcher ? t.launcherFile + ' · ' : ''}${size(f.bytes,lang)}`}>
           <Icon name={f.platform === 'Windows x64' ? 'Windows' : f.platform === 'Linux' ? 'Linux' : 'Android'} size={28} />
-          <span>{platform(f)}<small>{f.launcher && t.launcherFile + ' · '}{size(f.bytes, lang)}</small></span>
+          <span>{platform(f)}<small>{version} · {f.launcher && t.launcherFile + ' · '}{size(f.bytes, lang)}</small></span>
           <Icon name="download" />
         </a>
         <p>{f.howto[lang]}</p>
